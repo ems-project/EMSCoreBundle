@@ -32,8 +32,8 @@ class McpTool extends JsonDeserializer implements \JsonSerializable, EntityInter
     public function __construct()
     {
         $this->id = Uuid::uuid4();
-        $this->created = new \DateTime();
-        $this->modified = new \DateTime();
+        $this->created = new \DateTimeImmutable();
+        $this->modified = new \DateTimeImmutable();
     }
 
     public static function fromJson(string $json, ?\EMS\CommonBundle\Entity\EntityInterface $mcpTool = null): McpTool

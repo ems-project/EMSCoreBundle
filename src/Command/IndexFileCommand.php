@@ -138,9 +138,7 @@ class IndexFileCommand extends AbstractCoreCommand
 
                 if ($update) {
                     $revision->setLockBy($this->getUsername());
-                    $date = new \DateTime();
-                    $date->modify('+5 minutes');
-                    $revision->setLockUntil($date);
+                    $revision->setLockUntil(new \DateTimeImmutable()->modify('+5 minutes'));
                     $em->persist($revision);
                     $em->flush();
                 }

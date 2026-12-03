@@ -110,7 +110,7 @@ final class TimeMachineCommand extends AbstractCoreCommand
 
         $this->dataService->sign($revertedRevision);
 
-        $currentRevision->close(new \DateTime('now'), $this->getUsername());
+        $currentRevision->close(new \DateTimeImmutable('now'), $this->getUsername());
 
         $this->em->persist($currentRevision);
         $this->em->persist($revertedRevision);

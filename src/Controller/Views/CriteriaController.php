@@ -606,7 +606,7 @@ class CriteriaController extends AbstractController
             $multipleValueToAdd = $rawData[$multipleField];
             if (!$revision) {
                 $revision = new Revision();
-                $revision->setStartTime(new \DateTime());
+                $revision->setStartTime(new \DateTimeImmutable());
                 $revision->setContentType($view->getContentType());
                 $rawData[$multipleField] = [];
                 $revision->setRawData($rawData);

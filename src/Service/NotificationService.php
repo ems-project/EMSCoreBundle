@@ -187,8 +187,7 @@ class NotificationService
             }
 
             $notification->setTemplate($template);
-            $sentTimestamp = new \DateTime();
-            $notification->setSentTimestamp($sentTimestamp);
+            $notification->setSentTimestamp(new \DateTimeImmutable());
 
             $notification->setEnvironment($environment);
 
@@ -408,7 +407,7 @@ class NotificationService
     private function response(Notification $notification, TreatNotifications $treatNotifications, string $status): void
     {
         $notification->setResponseText($treatNotifications->getResponse());
-        $notification->setResponseTimestamp(new \DateTime());
+        $notification->setResponseTimestamp(new \DateTimeImmutable());
         $notification->setResponseBy($this->userService->getCurrentUser()->getUsername());
         $notification->setStatus($status);
 
@@ -499,7 +498,7 @@ class NotificationService
                 $email->cc(...\array_values($cc));
             }
 
-            $notification->setEmailed(new \DateTime());
+            $notification->setEmailed(new \DateTimeImmutable());
         } else {
             try {
                 $body = $this->twig->createTemplate($notification->getTemplate()->getResponseTemplate())->render($params);
@@ -517,7 +516,7 @@ class NotificationService
                 $email->cc(...\array_values($cc));
             }
 
-            $notification->setResponseEmailed(new \DateTime());
+            $notification->setResponseEmailed(new \DateTimeImmutable());
         }
 
         $contentType = $notification->getTemplate()->getEmailContentType() ?? MimeTypeHelper::TEXT_PLAIN;

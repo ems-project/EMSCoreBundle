@@ -24,7 +24,7 @@ class Release implements EntityInterface
     final public const string CANCELED_STATUS = 'canceled';
     final public const string SCHEDULED_STATUS = 'scheduled';
 
-    private ?\DateTime $executionDate = null;
+    private ?\DateTimeImmutable $executionDate = null;
     private string $status = Release::WIP_STATUS;
     private string $name;
     private Environment $environmentSource;
@@ -74,12 +74,12 @@ class Release implements EntityInterface
         };
     }
 
-    public function getExecutionDate(): ?\DateTime
+    public function getExecutionDate(): ?\DateTimeImmutable
     {
         return $this->executionDate;
     }
 
-    public function setExecutionDate(?\DateTime $executionDate): Release
+    public function setExecutionDate(?\DateTimeImmutable $executionDate): Release
     {
         $this->executionDate = $executionDate;
 

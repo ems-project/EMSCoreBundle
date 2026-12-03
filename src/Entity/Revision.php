@@ -34,17 +34,17 @@ class Revision implements EntityInterface, \Stringable
     private int $version = 0;
 
     private ?string $ouuid = null;
-    private \DateTime $startTime;
-    private ?\DateTime $endTime = null;
+    private \DateTimeImmutable $startTime;
+    private ?\DateTimeImmutable $endTime = null;
     private bool $draft = false;
     private ?string $finalizedBy = null;
-    private ?\DateTime $finalizedDate = null;
-    private ?\DateTime $tryToFinalizeOn = null;
+    private ?\DateTimeImmutable $finalizedDate = null;
+    private ?\DateTimeImmutable $tryToFinalizeOn = null;
     private ?string $archivedBy = null;
     private ?string $deletedBy = null;
     private ?string $lockBy = null;
     private ?string $autoSaveBy = null;
-    private ?\DateTime $lockUntil = null;
+    private ?\DateTimeImmutable $lockUntil = null;
     /** @var Collection<int, EnvironmentRevision> */
     private Collection $environmentRevisions;
     /** @var Collection<int, Notification> */
@@ -66,7 +66,7 @@ class Revision implements EntityInterface, \Stringable
     private Collection $releases;
     private bool $selfUpdate = false;
 
-    public const VERSION_BLANK = 'silent';
+    public const string VERSION_BLANK = 'silent';
     private bool $lazyIndex = false;
 
     public function enableSelfUpdate(): void
@@ -158,9 +158,9 @@ class Revision implements EntityInterface, \Stringable
         $this->environmentRevisions = new ArrayCollection();
         $this->notifications = new ArrayCollection();
         $this->releases = new ArrayCollection();
-        $this->created = new \DateTime();
-        $this->modified = new \DateTime();
-        $this->startTime = new \DateTime('now');
+        $this->created = new \DateTimeImmutable();
+        $this->modified = new \DateTimeImmutable();
+        $this->startTime = new \DateTimeImmutable('now');
         $i = \func_num_args();
         if (1 === $i && $a[0] instanceof Revision) {
             $ancestor = $a[0];
@@ -212,7 +212,7 @@ class Revision implements EntityInterface, \Stringable
      *
      * @return array<mixed>
      */
-    public function getObject($source): array
+    public function getObject(array $source): array
     {
         return [
             '_index' => 'N/A',
@@ -227,7 +227,7 @@ class Revision implements EntityInterface, \Stringable
         $draft = clone $this;
         $draft->environmentRevisions = new ArrayCollection();
 
-        $now = new \DateTime('now');
+        $now = new \DateTimeImmutable('now');
         $draft->addEnvironment($this->giveContentType()->giveEnvironment(), $username);
         $draft->setStartTime($now);
         $draft->setCreated($now);
@@ -250,7 +250,7 @@ class Revision implements EntityInterface, \Stringable
         $clone->lockUntil = null;
         $clone->finalizedBy = null;
         $clone->finalizedDate = null;
-        $clone->startTime = new \DateTime('now');
+        $clone->startTime = new \DateTimeImmutable('now');
         $clone->environmentRevisions = new ArrayCollection(); // clear publications
         $clone->notifications = new ArrayCollection(); // clear notifications
 
@@ -260,7 +260,7 @@ class Revision implements EntityInterface, \Stringable
     /**
      * Close a revision.
      */
-    public function close(\DateTime $endTime, string $username): void
+    public function close(\DateTimeImmutable $endTime, string $username): void
     {
         if (null === $this->endTime) {
             $this->setEndTime($endTime);
@@ -363,19 +363,19 @@ class Revision implements EntityInterface, \Stringable
         return \sprintf('ems://object:%s:%s', $this->giveContentType(), $this->giveOuuid());
     }
 
-    public function setStartTime(\DateTime $startTime): self
+    public function setStartTime(\DateTimeImmutable $startTime): self
     {
         $this->startTime = $startTime;
 
         return $this;
     }
 
-    public function getStartTime(): \DateTime
+    public function getStartTime(): \DateTimeImmutable
     {
         return $this->startTime;
     }
 
-    public function setEndTime(?\DateTime $endTime): self
+    public function setEndTime(?\DateTimeImmutable $endTime): self
     {
         $this->endTime = $endTime;
 
@@ -387,7 +387,7 @@ class Revision implements EntityInterface, \Stringable
         return null !== $this->endTime;
     }
 
-    public function getEndTime(): ?\DateTime
+    public function getEndTime(): ?\DateTimeImmutable
     {
         return $this->endTime;
     }
@@ -439,7 +439,7 @@ class Revision implements EntityInterface, \Stringable
     public function setRawDataFinalizedBy(string $finalizedBy): self
     {
         $this->rawData[Mapping::FINALIZED_BY_FIELD] = $finalizedBy;
-        $this->tryToFinalizeOn = new \DateTime();
+        $this->tryToFinalizeOn = new \DateTimeImmutable();
         $this->rawData[Mapping::FINALIZATION_DATETIME_FIELD] = $this->tryToFinalizeOn->format(\DateTimeInterface::ATOM);
 
         return $this;
@@ -473,14 +473,14 @@ class Revision implements EntityInterface, \Stringable
         return $this->deletedBy;
     }
 
-    public function setLockUntil(\DateTime $lockUntil): self
+    public function setLockUntil(\DateTimeImmutable $lockUntil): self
     {
         $this->lockUntil = $lockUntil;
 
         return $this;
     }
 
-    public function getLockUntil(): ?\DateTime
+    public function getLockUntil(): ?\DateTimeImmutable
     {
         return $this->lockUntil;
     }
@@ -584,7 +584,7 @@ class Revision implements EntityInterface, \Stringable
             }
 
             if ($environmentRevision->getEnvironment() === $environment) {
-                $environmentRevision->setDeleted(new \DateTime());
+                $environmentRevision->setDeleted(new \DateTimeImmutable());
                 $environmentRevision->setDeletedBy($username);
                 break;
             }
@@ -637,7 +637,7 @@ class Revision implements EntityInterface, \Stringable
         }
         if (null !== $environment) {
             $environmentRevision = $this->getCurrentEnvironmentRevision($environment);
-            $rawData[Mapping::PUBLISHED_DATETIME_FIELD] = $environmentRevision->getCreated()->format(\DateTime::ATOM);
+            $rawData[Mapping::PUBLISHED_DATETIME_FIELD] = $environmentRevision->getCreated()->format(\DateTimeInterface::ATOM);
             $rawData[Mapping::PUBLISHED_BY_FIELD] = $environmentRevision->getCreatedBy();
         }
 
@@ -723,7 +723,7 @@ class Revision implements EntityInterface, \Stringable
     }
 
     /**
-     * @return array<mixed>
+     * @return ?array<mixed>
      */
     public function getAutoSave(): ?array
     {
@@ -844,12 +844,12 @@ class Revision implements EntityInterface, \Stringable
         return $this->notifications;
     }
 
-    public function getFinalizedDate(): ?\DateTime
+    public function getFinalizedDate(): ?\DateTimeImmutable
     {
         return $this->finalizedDate;
     }
 
-    public function setFinalizedDate(\DateTime $finalizedDate): self
+    public function setFinalizedDate(\DateTimeImmutable $finalizedDate): self
     {
         $this->finalizedDate = $finalizedDate;
 

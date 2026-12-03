@@ -157,7 +157,7 @@ class UserManager
 
     public function loginUser(User $user): void
     {
-        $user->setLastLogin(new \DateTime());
+        $user->setLastLogin(new \DateTimeImmutable());
         $this->update($user);
     }
 
@@ -186,7 +186,7 @@ class UserManager
 
         $this->mailerService->sendMailTemplate($mailTemplate, 'text');
 
-        $user->setPasswordRequestedAt(new \DateTime());
+        $user->setPasswordRequestedAt(new \DateTimeImmutable());
         $this->update($user);
 
         return $user;

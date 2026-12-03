@@ -80,9 +80,7 @@ class UpdateMetaFieldCommand extends AbstractCoreCommand
                     $this->dataService->setMetaFields($revision);
 
                     $revision->setLockBy($this->getUsername());
-                    $now = new \DateTime();
-                    $until = $now->add(new \DateInterval('PT5M')); // +5 minutes
-                    $revision->setLockUntil($until);
+                    $revision->setLockUntil(new \DateTimeImmutable()->add(new \DateInterval('PT5M')));
 
                     $em->persist($revision);
                     $progress->advance();

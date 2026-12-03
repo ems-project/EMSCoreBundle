@@ -217,7 +217,7 @@ class JobService implements EntityServiceInterface
         $this->logger->info('Job '.$job->getCommand().' completed.');
     }
 
-    public function initJob(string $username, ?string $command, \DateTime $startDate, ?string $tag): Job
+    public function initJob(string $username, ?string $command, \DateTimeImmutable $startDate, ?string $tag): Job
     {
         $job = new Job();
         $job->setCommand($command);
@@ -226,7 +226,7 @@ class JobService implements EntityServiceInterface
         $job->setStarted(true);
         $job->setDone(false);
         $job->setCreated($startDate);
-        $job->setModified(new \DateTime());
+        $job->setModified(new \DateTimeImmutable());
         $job->setProgress(0);
 
         $this->em->persist($job);

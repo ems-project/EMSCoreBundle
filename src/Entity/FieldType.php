@@ -47,8 +47,8 @@ class FieldType extends JsonDeserializer implements \JsonSerializable
     {
         $this->children = new ArrayCollection();
 
-        $this->created = new \DateTime();
-        $this->modified = new \DateTime();
+        $this->created = new \DateTimeImmutable();
+        $this->modified = new \DateTimeImmutable();
     }
 
     /**

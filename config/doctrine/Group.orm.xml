@@ -12,8 +12,8 @@
     <field name="name" length="255" unique="true"/>
     <field name="label" length="255"/>
     <field name="roles" type="json"/>
-    <field name="created" type="datetime"/>
-    <field name="modified" type="datetime"/>
+    <field name="created" type="datetime_immutable"/>
+    <field name="modified" type="datetime_immutable"/>
 
     <lifecycle-callbacks>
       <lifecycle-callback type="prePersist" method="updateModified" />

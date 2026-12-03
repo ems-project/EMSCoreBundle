@@ -22,8 +22,8 @@ class CacheAction
         private readonly array $response,
     ) {
         $this->id = Uuid::uuid4();
-        $this->created = new \DateTime();
-        $this->modified = new \DateTime();
+        $this->created = new \DateTimeImmutable();
+        $this->modified = new \DateTimeImmutable();
     }
 
     public function getId(): UuidInterface

@@ -143,7 +143,7 @@ class DataService
      * @throws PrivilegeException
      * @throws \Exception
      */
-    public function lockRevision(Revision $revision, ?Environment $publishEnv = null, bool $super = false, ?string $username = null, ?\DateTime $lockTime = null): string
+    public function lockRevision(Revision $revision, ?Environment $publishEnv = null, bool $super = false, ?string $username = null, ?\DateTimeImmutable $lockTime = null): string
     {
         if (null === $username && null !== $publishEnv && !$this->authorizationChecker->isGranted($revision->giveContentType()->role(ContentTypeRoles::PUBLISH))) {
             throw new PrivilegeException($revision, "You don't have publisher role for this content");
@@ -186,7 +186,7 @@ class DataService
 
         $revision->setLockBy($lockerUsername);
 
-        $lockTime ??= new \DateTime($this->lockTime);
+        $lockTime ??= new \DateTimeImmutable($this->lockTime);
         $revision->setLockUntil($lockTime);
 
         $em->flush();
@@ -439,8 +439,8 @@ class DataService
      */
     public function createData(?string $ouuid, array $rawdata, ContentType $contentType): Revision
     {
-        $now = new \DateTime();
-        $until = new \DateTime($this->lockTime);
+        $now = new \DateTimeImmutable();
+        $until = new \DateTimeImmutable($this->lockTime);
         $newRevision = new Revision();
         $newRevision->setContentType($contentType);
         if (null !== $ouuid) {
@@ -1004,7 +1004,7 @@ class DataService
         }
         $currentUser = $this->userService->isCliSession() ? null : $this->userService->getCurrentUser();
 
-        $now = new \DateTime('now');
+        $now = new \DateTimeImmutable('now');
         $revision->setContentType($contentType);
         $revision->setDraft(true);
         if (null !== $ouuid) {
@@ -1016,7 +1016,7 @@ class DataService
         $revision->setStartTime($now);
         $revision->setEndTime(null);
         $revision->setLockBy($username);
-        $revision->setLockUntil(new \DateTime($this->lockTime));
+        $revision->setLockUntil(new \DateTimeImmutable($this->lockTime));
 
         if (null !== $currentUser && $contentType->getCirclesField()) {
             if (isset($revision->getRawData()[$contentType->getCirclesField()])) {
@@ -1126,7 +1126,7 @@ class DataService
         $this->lockRevision($revision, null, false, $username);
 
         if (!$revision->getDraft()) {
-            $now = new \DateTime();
+            $now = new \DateTimeImmutable();
 
             if ($fromRev instanceof Revision) {
                 $newDraft = new Revision($fromRev);
@@ -1521,8 +1521,8 @@ class DataService
 
     public function getEmptyRevision(ContentType $contentType, string $user): Revision
     {
-        $now = new \DateTime();
-        $until = new \DateTime($this->lockTime);
+        $now = new \DateTimeImmutable();
+        $until = new \DateTimeImmutable($this->lockTime);
         $newRevision = new Revision();
         $newRevision->setContentType($contentType);
         $newRevision->addEnvironment($contentType->giveEnvironment(), $user);
@@ -1674,7 +1674,7 @@ class DataService
             $em = $this->doctrine->getManager();
             $this->lockRevision($revision);
 
-            $now = new \DateTime();
+            $now = new \DateTimeImmutable();
 
             $newDraft = new Revision($revision);
 

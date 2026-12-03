@@ -114,8 +114,8 @@ class I18nExtensionTest extends TestCase
         foreach ($dbResults as $result) {
             $i18n = new I18n()
                 ->setIdentifier($result['identifier'])
-                ->setCreated(new \DateTime($result['created']))
-                ->setModified(new \DateTime($result['modified']))
+                ->setCreated(new \DateTimeImmutable($result['created']))
+                ->setModified(new \DateTimeImmutable($result['modified']))
                 ->setContent($result['content']);
 
             if ($name && $i18n->getIdentifier() === $name) {

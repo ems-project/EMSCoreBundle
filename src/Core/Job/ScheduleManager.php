@@ -119,7 +119,7 @@ class ScheduleManager implements EntityServiceInterface
     public function setNextRun(Schedule $schedule): void
     {
         $cron = new CronExpression($schedule->getCron());
-        $schedule->setNextRun($cron->getNextRunDate());
+        $schedule->setNextRun(\DateTimeImmutable::createFromMutable($cron->getNextRunDate()));
     }
 
     public function findNext(?string $tag = null): ?Schedule
@@ -129,7 +129,7 @@ class ScheduleManager implements EntityServiceInterface
             return null;
         }
 
-        $schedule->setPreviousRun(new \DateTime());
+        $schedule->setPreviousRun(new \DateTimeImmutable());
         $this->setNextRun($schedule);
         $this->update($schedule);
 

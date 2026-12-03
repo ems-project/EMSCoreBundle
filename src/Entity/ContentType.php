@@ -102,8 +102,8 @@ class ContentType extends JsonDeserializer implements \JsonSerializable, EntityI
         $this->setFieldType($fieldType);
         $this->setAskForOuuid(true);
 
-        $this->created = new \DateTime();
-        $this->modified = new \DateTime();
+        $this->created = new \DateTimeImmutable();
+        $this->modified = new \DateTimeImmutable();
     }
 
     #[\Override]

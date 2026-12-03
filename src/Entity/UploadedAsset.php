@@ -24,14 +24,14 @@ class UploadedAsset implements EntityInterface
     private ?string $uploaded = null;
     private ?string $hashAlgo = null;
     private bool $hidden = false;
-    private ?\DateTime $headLast = null;
+    private ?\DateTimeImmutable $headLast = null;
     /** @var ?string[] */
     private ?array $headIn = null;
 
     public function __construct()
     {
-        $this->created = new \DateTime();
-        $this->modified = new \DateTime();
+        $this->created = new \DateTimeImmutable();
+        $this->modified = new \DateTimeImmutable();
     }
 
     /**
@@ -245,12 +245,12 @@ class UploadedAsset implements EntityInterface
         return $this;
     }
 
-    public function getHeadLast(): ?\DateTime
+    public function getHeadLast(): ?\DateTimeImmutable
     {
         return $this->headLast;
     }
 
-    public function setHeadLast(?\DateTime $headLast): UploadedAsset
+    public function setHeadLast(?\DateTimeImmutable $headLast): UploadedAsset
     {
         $this->headLast = $headLast;
 

@@ -49,10 +49,10 @@ class User implements UserInterface, EntityInterface, PasswordAuthenticatedUserI
     private ?string $password = null;
     #[Assert\Length(min: 8, max: 4096, minMessage: 'user.password.short', maxMessage: 'user.password.long')]
     private ?string $plainPassword = null;
-    private ?\DateTime $lastLogin = null;
-    private ?\DateTime $expirationDate = null;
+    private ?\DateTimeImmutable $lastLogin = null;
+    private ?\DateTimeImmutable $expirationDate = null;
     private ?string $confirmationToken = null;
-    private ?\DateTime $passwordRequestedAt = null;
+    private ?\DateTimeImmutable $passwordRequestedAt = null;
     /** @var string[] */
     private array $roles = [];
     /** @var ?array<string, mixed> */
@@ -63,8 +63,8 @@ class User implements UserInterface, EntityInterface, PasswordAuthenticatedUserI
     {
         $this->authTokens = new ArrayCollection();
 
-        $this->created = new \DateTime();
-        $this->modified = new \DateTime();
+        $this->created = new \DateTimeImmutable();
+        $this->modified = new \DateTimeImmutable();
     }
 
     public function __clone()
@@ -139,12 +139,12 @@ class User implements UserInterface, EntityInterface, PasswordAuthenticatedUserI
     }
 
     #[\Override]
-    public function getExpirationDate(): ?\DateTime
+    public function getExpirationDate(): ?\DateTimeImmutable
     {
         return $this->expirationDate;
     }
 
-    public function setExpirationDate(?\DateTime $time = null): void
+    public function setExpirationDate(?\DateTimeImmutable $time = null): void
     {
         $this->expirationDate = $time;
     }
@@ -382,7 +382,7 @@ class User implements UserInterface, EntityInterface, PasswordAuthenticatedUserI
     }
 
     #[\Override]
-    public function getLastLogin(): ?\DateTime
+    public function getLastLogin(): ?\DateTimeInterface
     {
         return $this->lastLogin;
     }
@@ -475,7 +475,7 @@ class User implements UserInterface, EntityInterface, PasswordAuthenticatedUserI
         $this->plainPassword = $password;
     }
 
-    public function setLastLogin(?\DateTime $time = null): void
+    public function setLastLogin(?\DateTimeImmutable $time = null): void
     {
         $this->lastLogin = $time;
     }
@@ -485,12 +485,12 @@ class User implements UserInterface, EntityInterface, PasswordAuthenticatedUserI
         $this->confirmationToken = $confirmationToken;
     }
 
-    public function setPasswordRequestedAt(?\DateTime $date = null): void
+    public function setPasswordRequestedAt(?\DateTimeImmutable $date = null): void
     {
         $this->passwordRequestedAt = $date;
     }
 
-    public function getPasswordRequestedAt(): ?\DateTime
+    public function getPasswordRequestedAt(): ?\DateTimeImmutable
     {
         return $this->passwordRequestedAt;
     }

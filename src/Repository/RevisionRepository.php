@@ -441,7 +441,7 @@ class RevisionRepository extends ServiceEntityRepository
         return (int) $qb->getQuery()->execute();
     }
 
-    public function finaliseRevision(ContentType $contentType, string $ouuid, \DateTime $now, string $lockUser): int
+    public function finaliseRevision(ContentType $contentType, string $ouuid, \DateTimeImmutable $now, string $lockUser): int
     {
         $qb = $this->createQueryBuilder('r')->update()
             ->set('r.endTime', '?1')

@@ -279,7 +279,7 @@ class FileService implements EntityServiceInterface
         }
 
         $uploadedAsset->setHeadIn(\array_unique(\array_merge($headIn, $uploadedAsset->getHeadIn() ?? [])));
-        $uploadedAsset->setHeadLast(new \DateTime());
+        $uploadedAsset->setHeadLast(new \DateTimeImmutable());
         $uploadedAsset->setAvailable(true);
 
         $this->uploadedAssetRepository->update($uploadedAsset);

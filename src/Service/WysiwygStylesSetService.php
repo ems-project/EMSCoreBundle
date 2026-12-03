@@ -70,6 +70,9 @@ class WysiwygStylesSetService implements EntityServiceInterface
         return (string) $id;
     }
 
+    /**
+     * @return WysiwygStylesSet[]
+     */
     #[\Override]
     public function get(int $from, int $size, ?string $orderField, string $orderDirection, string $searchValue, mixed $context = null): array
     {

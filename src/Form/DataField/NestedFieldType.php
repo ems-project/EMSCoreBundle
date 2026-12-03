@@ -115,7 +115,7 @@ class NestedFieldType extends DataFieldType
     #[\Override]
     public function buildObjectArray(DataField $data, array &$out): void
     {
-        if (null == $data->giveFieldType()) {
+        if (null === $data->getFieldType()) {
             $tmp = [];
             /** @var DataField $child */
             foreach ($data->getChildren() as $child) {

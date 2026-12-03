@@ -185,7 +185,7 @@ class CrudController extends AbstractController
             }
 
             $this->logger->error('log.crud.finalize_error', [
-                EmsFields::LOG_CONTENTTYPE_FIELD => $contentType->getName(),
+                EmsFields::LOG_CONTENTTYPE_FIELD => $name,
                 EmsFields::LOG_ERROR_MESSAGE_FIELD => $exception->getMessage(),
                 EmsFields::LOG_EXCEPTION_FIELD => $exception,
             ]);

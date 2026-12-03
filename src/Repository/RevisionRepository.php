@@ -442,7 +442,7 @@ class RevisionRepository extends EntityRepository
             ->andWhere('r.ouuid = ?3')
             ->andWhere('r.endTime is null')
             ->andWhere('r.lockBy  <> ?4 OR r.lockBy is null')
-            ->setParameter(1, $now, Types::DATETIME_MUTABLE)
+            ->setParameter(1, $now, Types::DATETIME_IMMUTABLE)
             ->setParameter(2, $contentType)
             ->setParameter(3, $ouuid)
             ->setParameter(4, $lockUser);

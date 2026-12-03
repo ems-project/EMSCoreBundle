@@ -6,7 +6,6 @@ namespace EMS\CoreBundle\Controller\Wysiwyg;
 
 use EMS\CommonBundle\Common\EMSLink;
 use EMS\CommonBundle\Storage\StorageManager;
-use EMS\CoreBundle\Entity\WysiwygStylesSet;
 use EMS\CoreBundle\Service\WysiwygStylesSetService;
 use EMS\Helpers\Html\Headers;
 use EMS\Helpers\Standard\Json;
@@ -48,9 +47,6 @@ class StylesetController extends AbstractController
         }
         $etags = [];
         foreach ($this->wysiwygStylesSetService->get(0, $size, 'orderKey', 'asc', '') as $styleSet) {
-            if (!$styleSet instanceof WysiwygStylesSet) {
-                throw new \RuntimeException('Unexpected non WysiwygStylesSet entity');
-            }
             if (!$styleSet->hasCSS()) {
                 continue;
             }
@@ -63,9 +59,6 @@ class StylesetController extends AbstractController
 
         $source = '';
         foreach ($this->wysiwygStylesSetService->get(0, $size, 'orderKey', 'asc', '') as $styleSet) {
-            if (!$styleSet instanceof WysiwygStylesSet) {
-                throw new \RuntimeException('Unexpected non WysiwygStylesSet entity');
-            }
             if (!$styleSet->hasCSS()) {
                 continue;
             }

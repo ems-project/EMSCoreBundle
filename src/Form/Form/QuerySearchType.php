@@ -55,13 +55,7 @@ final class QuerySearchType extends AbstractType
                 'required' => false,
                 'col' => 6,
                 'choice_label' => fn (Environment $value) => '<i class="fa fa-square text-'.$value->getColor().'"></i>&nbsp;&nbsp;'.$value->getName(),
-                'choice_value' => function (Environment $value) {
-                    if (null != $value) {
-                        return $value->getId();
-                    }
-
-                    return $value;
-                },
+                'choice_value' => fn (Environment $value) => $value->getId(),
                 'choice_translation_domain' => false,
             ])
             ->add('options', QuerySearchOptionsType::class, [

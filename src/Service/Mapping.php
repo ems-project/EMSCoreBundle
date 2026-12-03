@@ -61,10 +61,7 @@ class Mapping
         $mapping = new \Elastica\Mapping();
         $mapping->setParam('dynamic', $this->dynamicMapping);
 
-        $properties = [];
-        if (null != $contentType->getFieldType()) {
-            $properties = $this->fieldTypeType->generateMapping($contentType->getFieldType());
-        }
+        $properties = $this->fieldTypeType->generateMapping($contentType->getFieldType());
 
         $this->addCopyToAllField($properties);
         $properties = \array_merge(['_all' => ['type' => 'text']], $properties);

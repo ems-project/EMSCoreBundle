@@ -33,7 +33,7 @@ class DataField implements \ArrayAccess, \IteratorAggregate, \Stringable
 
     private ?DataField $parent = null;
 
-    /** @var ArrayCollection<string|int, DataField> */
+    /** @var ArrayCollection<string|int|string, DataField> */
     private ArrayCollection $children;
 
     /** @var array<mixed>|string|int|float|bool|null */

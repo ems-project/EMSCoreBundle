@@ -66,12 +66,10 @@ class FieldType extends JsonDeserializer implements \JsonSerializable
 
     public function updateOrderKeys(): void
     {
-        if (null != $this->children) {
-            /** @var FieldType $child */
-            foreach ($this->children as $key => $child) {
-                $child->setOrderKey($key);
-                $child->updateOrderKeys();
-            }
+        /** @var FieldType $child */
+        foreach ($this->children as $key => $child) {
+            $child->setOrderKey($key);
+            $child->updateOrderKeys();
         }
     }
 
@@ -80,14 +78,12 @@ class FieldType extends JsonDeserializer implements \JsonSerializable
      */
     public function removeCircularReference(): void
     {
-        if (null != $this->children) {
-            /** @var FieldType $child */
-            foreach ($this->children as $child) {
-                $child->removeCircularReference();
-            }
-            $this->setContentType();
-            $this->setParent();
+        /** @var FieldType $child */
+        foreach ($this->children as $child) {
+            $child->removeCircularReference();
         }
+        $this->setContentType();
+        $this->setParent();
     }
 
     /**

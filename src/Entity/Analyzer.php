@@ -27,8 +27,8 @@ class Analyzer extends JsonDeserializer implements \JsonSerializable, EntityInte
 
     public function __construct()
     {
-        $this->created = new \DateTime();
-        $this->modified = new \DateTime();
+        $this->created = new \DateTimeImmutable();
+        $this->modified = new \DateTimeImmutable();
     }
 
     public function setName(string $name): Analyzer

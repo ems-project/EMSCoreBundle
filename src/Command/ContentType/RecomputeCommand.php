@@ -197,7 +197,7 @@ final class RecomputeCommand extends AbstractCoreCommand
                     continue;
                 }
 
-                $revision->close(new \DateTime('now'), $this->getUsername());
+                $revision->close(new \DateTimeImmutable('now'), $this->getUsername());
                 $newRevision->setDraft(false);
 
                 $newRevision->setFinalizedBy($this->getUsername());

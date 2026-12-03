@@ -47,7 +47,7 @@ final class ReleaseType extends AbstractType
             ->add('execution_date', DateTimeType::class, [
                 'required' => false,
                 'date_widget' => 'single_text',
-                'input' => 'datetime',
+                'input' => 'datetime_immutable',
                 'label' => t('field.date_execution', [], 'emsco-core'),
                 'attr' => [
                     'class' => 'datetime-picker',

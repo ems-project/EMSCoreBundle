@@ -20,9 +20,9 @@
             <join-column name="environment_id" nullable="false"/>
         </many-to-one>
 
-        <field name="created" type="datetime"/>
+        <field name="created" type="datetime_immutable"/>
         <field name="createdBy" length="180"/>
-        <field name="deleted" type="datetime" nullable="true"/>
+        <field name="deleted" type="datetime_immutable" nullable="true"/>
         <field name="deletedBy" length="180" nullable="true"/>
     </entity>
 </doctrine-mapping>

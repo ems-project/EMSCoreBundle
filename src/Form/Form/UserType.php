@@ -74,7 +74,7 @@ final class UserType extends AbstractType
                 'label' => t('field.date_expiration', [], 'emsco-core'),
                 'required' => false,
                 'date_widget' => 'single_text',
-                'input' => 'datetime',
+                'input' => 'datetime_immutable',
                 'attr' => [
                     'class' => 'datetime-picker',
                     'data-date-format' => 'D/MM/YYYY HH:mm:ss',

@@ -170,7 +170,7 @@ class MediaLibraryService
             throw new MediaLibraryException('media_library.locked');
         }
 
-        $this->revisionService->lock($revision, $user, new \DateTime('+1 hour'));
+        $this->revisionService->lock($revision, $user, new \DateTimeImmutable('+1 hour'));
 
         $command = \vsprintf("%s --hash=%s --username='%s' -- %s", [
             Commands::MEDIA_LIB_FOLDER_DELETE,
@@ -189,7 +189,7 @@ class MediaLibraryService
             throw new MediaLibraryException('media_library.locked');
         }
 
-        $this->revisionService->lock($revision, $user, new \DateTime('+1 hour'));
+        $this->revisionService->lock($revision, $user, new \DateTimeImmutable('+1 hour'));
 
         $command = \vsprintf("%s --hash=%s --username='%s' -- %s '%s'", [
             Commands::MEDIA_LIB_FOLDER_RENAME,
@@ -209,7 +209,7 @@ class MediaLibraryService
             throw new MediaLibraryException('media_library.locked');
         }
 
-        $this->revisionService->lock($revision, $user, new \DateTime('+1 hour'));
+        $this->revisionService->lock($revision, $user, new \DateTimeImmutable('+1 hour'));
 
         $command = \vsprintf("%s --hash=%s --username='%s' -- %s %s", [
             Commands::MEDIA_LIB_FOLDER_MOVE,

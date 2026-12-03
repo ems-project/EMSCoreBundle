@@ -18,21 +18,21 @@ class Notification implements \Stringable
     private ?Template $template = null;
     private string $username;
     private string $status;
-    private ?\DateTime $sentTimestamp = null;
+    private ?\DateTimeImmutable $sentTimestamp = null;
     private ?string $responseText = null;
-    private ?\DateTime $responseTimestamp = null;
+    private ?\DateTimeImmutable $responseTimestamp = null;
     private string $responseBy;
     private ?Revision $revision = null;
     private ?Environment $environment = null;
-    private \DateTime $emailed;
-    private \DateTime $responseEmailed;
+    private \DateTimeImmutable $emailed;
+    private \DateTimeImmutable $responseEmailed;
 
     private int $counter = 0;
 
     public function __construct()
     {
-        $this->created = new \DateTime();
-        $this->modified = new \DateTime();
+        $this->created = new \DateTimeImmutable();
+        $this->modified = new \DateTimeImmutable();
     }
 
     #[\Override]
@@ -41,9 +41,6 @@ class Notification implements \Stringable
         return $this->getTemplate()->getName().'#'.$this->id;
     }
 
-    /**
-     * Set template.
-     */
     public function setTemplate(?Template $template): self
     {
         $this->template = $template;
@@ -60,64 +57,37 @@ class Notification implements \Stringable
         return $this->template;
     }
 
-    /**
-     * Set username.
-     *
-     * @param string $username
-     *
-     * @return Notification
-     */
-    public function setUsername($username)
+    public function setUsername(string $username): self
     {
         $this->username = $username;
 
         return $this;
     }
 
-    /**
-     * Get username.
-     *
-     * @return string
-     */
-    public function getUsername()
+    public function getUsername(): string
     {
         return $this->username;
     }
 
-    /**
-     * Set status.
-     *
-     * @param string $status
-     *
-     * @return Notification
-     */
-    public function setStatus($status)
+    public function setStatus(string $status): self
     {
         $this->status = $status;
 
         return $this;
     }
 
-    /**
-     * Get status.
-     *
-     * @return string
-     */
-    public function getStatus()
+    public function getStatus(): string
     {
         return $this->status;
     }
 
-    public function setSentTimestamp(\DateTime $sentTimestamp): Notification
+    public function setSentTimestamp(\DateTimeImmutable $sentTimestamp): Notification
     {
         $this->sentTimestamp = $sentTimestamp;
 
         return $this;
     }
 
-    /**
-     * Get counter.
-     */
     public function getCounter(): int
     {
         return $this->counter;
@@ -130,7 +100,7 @@ class Notification implements \Stringable
         return $this;
     }
 
-    public function getSentTimestamp(): ?\DateTime
+    public function getSentTimestamp(): ?\DateTimeImmutable
     {
         return $this->sentTimestamp;
     }
@@ -147,14 +117,14 @@ class Notification implements \Stringable
         return $this->responseText;
     }
 
-    public function setResponseTimestamp(\DateTime $responseTimestamp): Notification
+    public function setResponseTimestamp(\DateTimeImmutable $responseTimestamp): Notification
     {
         $this->responseTimestamp = $responseTimestamp;
 
         return $this;
     }
 
-    public function getResponseTimestamp(): ?\DateTime
+    public function getResponseTimestamp(): ?\DateTimeImmutable
     {
         return $this->responseTimestamp;
     }
@@ -191,74 +161,38 @@ class Notification implements \Stringable
         return $this->environment;
     }
 
-    /**
-     * Set responseBy.
-     *
-     * @param string $responseBy
-     *
-     * @return Notification
-     */
-    public function setResponseBy($responseBy)
+    public function setResponseBy(string $responseBy): self
     {
         $this->responseBy = $responseBy;
 
         return $this;
     }
 
-    /**
-     * Get responseBy.
-     *
-     * @return string
-     */
-    public function getResponseBy()
+    public function getResponseBy(): string
     {
         return $this->responseBy;
     }
 
-    /**
-     * Set emailed.
-     *
-     * @param \DateTime $emailed
-     *
-     * @return Notification
-     */
-    public function setEmailed($emailed)
+    public function setEmailed(\DateTimeImmutable $emailed): self
     {
         $this->emailed = $emailed;
 
         return $this;
     }
 
-    /**
-     * Get emailed.
-     *
-     * @return \DateTime
-     */
-    public function getEmailed()
+    public function getEmailed(): \DateTimeImmutable
     {
         return $this->emailed;
     }
 
-    /**
-     * Set responseEmailed.
-     *
-     * @param \DateTime $responseEmailed
-     *
-     * @return Notification
-     */
-    public function setResponseEmailed($responseEmailed)
+    public function setResponseEmailed(\DateTimeImmutable $responseEmailed): self
     {
         $this->responseEmailed = $responseEmailed;
 
         return $this;
     }
 
-    /**
-     * Get responseEmailed.
-     *
-     * @return \DateTime
-     */
-    public function getResponseEmailed()
+    public function getResponseEmailed(): \DateTimeImmutable
     {
         return $this->responseEmailed;
     }

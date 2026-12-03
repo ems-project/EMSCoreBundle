@@ -305,7 +305,7 @@ class RevisionService implements RevisionServiceInterface
         return $this->get($ouuid, $contentType);
     }
 
-    public function lock(Revision $revision, ?UserInterface $user = null, ?\DateTime $lockTime = null): Revision
+    public function lock(Revision $revision, ?UserInterface $user = null, ?\DateTimeImmutable $lockTime = null): Revision
     {
         $this->dataService->lockRevision(
             revision: $revision,

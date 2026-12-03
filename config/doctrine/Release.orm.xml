@@ -8,7 +8,7 @@
       <generator/>
     </id>
 
-    <field name="executionDate" column="execution_date" type="datetime" nullable="true"/>
+    <field name="executionDate" column="execution_date" type="datetime_immutable" nullable="true"/>
     <field name="status" length="20"/>
     <field name="name" length="255"/>
 

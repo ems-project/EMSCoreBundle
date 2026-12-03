@@ -20,16 +20,16 @@ class Schedule extends JsonDeserializer implements \JsonSerializable, EntityInte
     #[EMSAssert\Cron]
     protected string $cron = '';
     protected ?string $command = null;
-    private ?\DateTime $previousRun = null;
-    private \DateTime $nextRun;
+    private ?\DateTimeImmutable $previousRun = null;
+    private \DateTimeImmutable $nextRun;
     protected int $orderKey = 0;
     protected ?string $tag = null;
 
     public function __construct()
     {
         $this->id = Uuid::uuid4();
-        $this->created = new \DateTime();
-        $this->modified = new \DateTime();
+        $this->created = new \DateTimeImmutable();
+        $this->modified = new \DateTimeImmutable();
     }
 
     public static function fromJson(string $json, ?\EMS\CommonBundle\Entity\EntityInterface $schedule = null): Schedule
@@ -46,8 +46,8 @@ class Schedule extends JsonDeserializer implements \JsonSerializable, EntityInte
     public function __clone()
     {
         $this->id = Uuid::uuid4();
-        $this->created = new \DateTime();
-        $this->modified = new \DateTime();
+        $this->created = new \DateTimeImmutable();
+        $this->modified = new \DateTimeImmutable();
         $this->orderKey = 0;
     }
 
@@ -88,7 +88,7 @@ class Schedule extends JsonDeserializer implements \JsonSerializable, EntityInte
         $this->command = $command;
     }
 
-    public function givePreviousRun(): \DateTime
+    public function givePreviousRun(): \DateTimeImmutable
     {
         if (null === $this->previousRun) {
             throw new \RuntimeException('Previous run date is null');
@@ -97,22 +97,22 @@ class Schedule extends JsonDeserializer implements \JsonSerializable, EntityInte
         return $this->previousRun;
     }
 
-    public function getPreviousRun(): ?\DateTime
+    public function getPreviousRun(): ?\DateTimeImmutable
     {
         return $this->previousRun;
     }
 
-    public function setPreviousRun(?\DateTime $previousRun): void
+    public function setPreviousRun(?\DateTimeImmutable $previousRun): void
     {
         $this->previousRun = $previousRun;
     }
 
-    public function getNextRun(): \DateTime
+    public function getNextRun(): \DateTimeImmutable
     {
         return $this->nextRun;
     }
 
-    public function setNextRun(\DateTime $nextRun): void
+    public function setNextRun(\DateTimeImmutable $nextRun): void
     {
         $this->nextRun = $nextRun;
     }

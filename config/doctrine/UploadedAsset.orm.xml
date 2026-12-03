@@ -27,11 +27,11 @@
         <option name="default">0</option>
       </options>
     </field>
-    <field name="headLast" column="head_last" type="datetime" nullable="true"/>
+    <field name="headLast" column="head_last" type="datetime_immutable" nullable="true"/>
     <field name="headIn" column="head_in" type="json" nullable="true"/>
 
-    <field name="created" type="datetime"/>
-    <field name="modified" type="datetime"/>
+    <field name="created" type="datetime_immutable"/>
+    <field name="modified" type="datetime_immutable"/>
     <lifecycle-callbacks>
       <lifecycle-callback type="prePersist" method="updateModified"/>
       <lifecycle-callback type="preUpdate" method="updateModified"/>

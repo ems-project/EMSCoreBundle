@@ -55,8 +55,8 @@ class Environment extends JsonDeserializer implements \JsonSerializable, EntityI
         $this->environmentRevisions = new ArrayCollection();
         $this->contentTypesHavingThisAsDefault = new ArrayCollection();
 
-        $this->created = new \DateTime();
-        $this->modified = new \DateTime();
+        $this->created = new \DateTimeImmutable();
+        $this->modified = new \DateTimeImmutable();
     }
 
     #[\Override]

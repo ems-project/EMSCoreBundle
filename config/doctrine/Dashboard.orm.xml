@@ -34,8 +34,8 @@
     <field name="orderKey" column="order_key" type="integer"/>
 
 
-    <field name="created" type="datetime"/>
-    <field name="modified" type="datetime"/>
+    <field name="created" type="datetime_immutable"/>
+    <field name="modified" type="datetime_immutable"/>
     <lifecycle-callbacks>
       <lifecycle-callback type="prePersist" method="updateModified" />
       <lifecycle-callback type="preUpdate" method="updateModified" />

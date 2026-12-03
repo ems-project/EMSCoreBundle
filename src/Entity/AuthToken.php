@@ -18,8 +18,8 @@ class AuthToken
     {
         $this->value = \base64_encode(\random_bytes(50));
 
-        $this->created = new \DateTime();
-        $this->modified = new \DateTime();
+        $this->created = new \DateTimeImmutable();
+        $this->modified = new \DateTimeImmutable();
     }
 
     public function setValue(string $value): self

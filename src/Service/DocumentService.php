@@ -60,8 +60,8 @@ class DocumentService
     }
 
     /**
-     * @param array<mixed>                                                   $rawData
-     * @param array{'creation_date'?: ?\DateTime, 'start_time'?: ?\DateTime} $options
+     * @param array<mixed>                                                                     $rawData
+     * @param array{'creation_date'?: ?\DateTimeImmutable, 'start_time'?: ?\DateTimeImmutable} $options
      */
     public function importDocument(DocumentImportContext $documentImportContext, string $ouuid, array $rawData, array $options = []): void
     {
@@ -93,7 +93,7 @@ class DocumentService
 
         if ($currentRevision instanceof Revision) {
             $currentRevision->setLockBy($documentImportContext->getLockUser());
-            $currentRevision->setLockUntil(new \DateTime('now')->add(new \DateInterval('PT5M')));
+            $currentRevision->setLockUntil(new \DateTimeImmutable('now')->add(new \DateInterval('PT5M')));
 
             if ($documentImportContext->shouldOnlyChanged() && $currentRevision->hasHash() && $currentRevision->getHash() === $newRevision->getHash()) {
                 $this->getEntityManager()->persist($currentRevision); // updateModified

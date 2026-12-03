@@ -13,15 +13,15 @@ class EnvironmentRevision implements EntityInterface
     private UuidInterface $id;
     private Environment $environment;
     private Revision $revision;
-    private \DateTime $created;
+    private \DateTimeImmutable $created;
     private string $createdBy;
-    private ?\DateTime $deleted = null;
+    private ?\DateTimeImmutable $deleted = null;
     private ?string $deletedBy = null;
 
     public function __construct()
     {
         $this->id = Uuid::uuid4();
-        $this->created = new \DateTime();
+        $this->created = new \DateTimeImmutable();
     }
 
     #[\Override]
@@ -50,12 +50,12 @@ class EnvironmentRevision implements EntityInterface
         $this->revision = $revision;
     }
 
-    public function getCreated(): \DateTime
+    public function getCreated(): \DateTimeImmutable
     {
         return $this->created;
     }
 
-    public function setCreated(\DateTime $created): void
+    public function setCreated(\DateTimeImmutable $created): void
     {
         $this->created = $created;
     }
@@ -70,12 +70,12 @@ class EnvironmentRevision implements EntityInterface
         $this->createdBy = $createdBy;
     }
 
-    public function getDeleted(): ?\DateTime
+    public function getDeleted(): ?\DateTimeImmutable
     {
         return $this->deleted;
     }
 
-    public function setDeleted(?\DateTime $deleted): void
+    public function setDeleted(?\DateTimeImmutable $deleted): void
     {
         $this->deleted = $deleted;
     }

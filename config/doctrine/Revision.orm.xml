@@ -15,7 +15,7 @@
     <id name="id" type="integer" column="id">
       <generator/>
     </id>
-    <field name="autoSaveAt" column="auto_save_at" type="datetime" nullable="true"/>
+    <field name="autoSaveAt" column="auto_save_at" type="datetime_immutable" nullable="true"/>
     <field name="archived" type="boolean">
       <options>
         <option name="default">0</option>
@@ -23,17 +23,17 @@
     </field>
     <field name="deleted" type="boolean"/>
     <field name="version" type="integer" version="true"/>
-    <field name="startTime" column="start_time" type="datetime"/>
-    <field name="endTime" column="end_time" type="datetime" nullable="true"/>
+    <field name="startTime" column="start_time" type="datetime_immutable"/>
+    <field name="endTime" column="end_time" type="datetime_immutable" nullable="true"/>
     <field name="ouuid" length="255"  nullable="true"/>
     <field name="draft" type="boolean"/>
     <field name="finalizedBy" column="finalized_by" length="255" nullable="true"/>
-    <field name="finalizedDate" column="finalized_date" type="datetime" nullable="true"/>
+    <field name="finalizedDate" column="finalized_date" type="datetime_immutable" nullable="true"/>
     <field name="archivedBy" column="archived_by" length="255" nullable="true"/>
     <field name="deletedBy" column="deleted_by" length="255" nullable="true"/>
     <field name="lockBy" column="lock_by" length="255" nullable="true"/>
     <field name="autoSaveBy" column="auto_save_by" length="255" nullable="true"/>
-    <field name="lockUntil" column="lock_until" type="datetime" nullable="true"/>
+    <field name="lockUntil" column="lock_until" type="datetime_immutable" nullable="true"/>
     <field name="rawData" column="raw_data" type="json" nullable="true"/>
     <field name="autoSave" column="auto_save" type="json" nullable="true"/>
     <field name="circles" type="simple_array" nullable="true"/>
@@ -41,7 +41,7 @@
     <field name="sha1" nullable="true"/>
     <field name="versionUuid" column="version_uuid" type="uuid" nullable="true"/>
     <field name="versionTag" column="version_tag" nullable="true"/>
-    <field name="draftSaveDate" column="draft_save_date" type="datetime" nullable="true"/>
+    <field name="draftSaveDate" column="draft_save_date" type="datetime_immutable" nullable="true"/>
     <field name="versionNextTag" column="version_next_tag" nullable="true"/>
     <field name="taskPlannedIds" type="json" nullable="true"/>
     <field name="taskApprovedIds" type="json" nullable="true"/>
@@ -74,8 +74,8 @@
       <join-column name="task_current_id" nullable="true"/>
     </many-to-one>
 
-    <field name="created" type="datetime"/>
-    <field name="modified" type="datetime"/>
+    <field name="created" type="datetime_immutable"/>
+    <field name="modified" type="datetime_immutable"/>
     <lifecycle-callbacks>
       <lifecycle-callback type="prePersist" method="updateModified" />
       <lifecycle-callback type="preUpdate" method="updateModified" />

@@ -27,10 +27,10 @@
     <field name="enabled" type="boolean"/>
     <field name="salt" nullable="true"/>
     <field name="password"/>
-    <field name="lastLogin" column="last_login" type="datetime" nullable="true"/>
-    <field name="expirationDate" column="expiration_date" type="datetime" nullable="true"/>
+    <field name="lastLogin" column="last_login" type="datetime_immutable" nullable="true"/>
+    <field name="expirationDate" column="expiration_date" type="datetime_immutable" nullable="true"/>
     <field name="confirmationToken" column="confirmation_token" length="180" nullable="true" unique="true"/>
-    <field name="passwordRequestedAt" column="password_requested_at" type="datetime" nullable="true"/>
+    <field name="passwordRequestedAt" column="password_requested_at" type="datetime_immutable" nullable="true"/>
     <field name="roles" type="json"/>
     <field name="userOptions" column="user_options" type="json" nullable="true"/>
 
@@ -49,8 +49,8 @@
       </order-by>
     </one-to-many>
 
-    <field name="created" type="datetime"/>
-    <field name="modified" type="datetime"/>
+    <field name="created" type="datetime_immutable"/>
+    <field name="modified" type="datetime_immutable"/>
     <lifecycle-callbacks>
       <lifecycle-callback type="prePersist" method="updateModified" />
       <lifecycle-callback type="preUpdate" method="updateModified" />

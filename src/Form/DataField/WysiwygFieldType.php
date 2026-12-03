@@ -83,11 +83,16 @@ class WysiwygFieldType extends DataFieldType
             if (null !== $assets && \is_string($hash) && null !== $saveDir) {
                 $this->assetRuntime->unzip($hash, $saveDir);
             }
-            if ($hash && null === $saveDir && $contentCss) {
-                $contentCss = $this->router->generate('ems_asset_in_archive', [
-                    'hash' => $hash,
-                    'path' => $contentCss,
-                ]);
+            $isPathInArchive = '' !== \trim($contentCss ?? '') && !\str_contains($contentCss, './') && 1 !== \preg_match('~^(?:https?:)?//~i', $contentCss);
+            if ($hash && null === $saveDir && $isPathInArchive) {
+                try {
+                    $contentCss = $this->router->generate('ems_asset_in_archive', [
+                        'hash' => $hash,
+                        'path' => $contentCss,
+                    ]);
+                } catch (\Throwable) {
+                    $contentCss = \sprintf('/bundles/%s/%s', $hash, \rtrim($contentCss, " \f\n\r\t\v\0\\/"));
+                }
             }
             $attr['data-table-default-css'] = $styleSet->getTableDefaultCss();
         }

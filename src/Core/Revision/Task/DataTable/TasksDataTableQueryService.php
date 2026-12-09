@@ -45,7 +45,7 @@ class TasksDataTableQueryService implements QueryServiceInterface
      * @param ?TasksDataTableContext $context
      */
     #[\Override]
-    public function query(int $from, int $size, ?string $orderField, string $orderDirection, string $searchValue, mixed $context = null): array
+    public function query(int $from, int $size, ?string $orderField, \SortDirection $orderDirection, string $searchValue, mixed $context = null): array
     {
         $qb = $this->createQueryBuilder($context, $searchValue)
             ->addSelect('t.id as task_id')
@@ -65,7 +65,7 @@ class TasksDataTableQueryService implements QueryServiceInterface
 
         if ($orderField && isset(self::ORDER_COLUMNS[$orderField])) {
             foreach (self::ORDER_COLUMNS[$orderField] as $orderColumn) {
-                $qb->orderBy($orderColumn, $orderDirection);
+                $qb->orderBy($orderColumn, (\SortDirection::Ascending === $orderDirection) ? 'ASC' : 'DESC');
             }
         }
 

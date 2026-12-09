@@ -190,7 +190,7 @@ class ContentTypeDataTableType extends AbstractTableType implements QueryService
     }
 
     #[\Override]
-    public function query(int $from, int $size, ?string $orderField, string $orderDirection, string $searchValue, mixed $context = null): array
+    public function query(int $from, int $size, ?string $orderField, \SortDirection $orderDirection, string $searchValue, mixed $context = null): array
     {
         $qb = $this->contentTypeRepository->makeQueryBuilder(searchValue: $searchValue);
         $qb

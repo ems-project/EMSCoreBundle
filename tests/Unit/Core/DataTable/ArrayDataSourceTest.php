@@ -51,23 +51,23 @@ class ArrayDataSourceTest extends TestCase
             ['id' => 2, 'color' => 'blue'],
             ['id' => 3, 'color' => 'green'],
             ['id' => 1, 'color' => 'red'],
-        ], $this->sourceArrays->sort('[color]', 'asc')->data);
+        ], $this->sourceArrays->sort('[color]', \SortDirection::Ascending)->data);
         $this->assertEquals([
             ['id' => 3, 'color' => 'green'],
             ['id' => 2, 'color' => 'blue'],
             ['id' => 1, 'color' => 'red'],
-        ], $this->sourceArrays->sort('[id]', 'desc')->data);
+        ], $this->sourceArrays->sort('[id]', \SortDirection::Descending)->data);
 
         $this->assertEquals([
             (object) ['id' => 2, 'color' => 'blue'],
             (object) ['id' => 3, 'color' => 'green'],
             (object) ['id' => 1, 'color' => 'red'],
-        ], $this->sourceObjects->sort('color', 'asc')->data);
+        ], $this->sourceObjects->sort('color', \SortDirection::Ascending)->data);
         $this->assertEquals([
             (object) ['id' => 3, 'color' => 'green'],
             (object) ['id' => 2, 'color' => 'blue'],
             (object) ['id' => 1, 'color' => 'red'],
-        ], $this->sourceObjects->sort('id', 'desc')->data);
+        ], $this->sourceObjects->sort('id', \SortDirection::Descending)->data);
     }
 
     public function testSizing(): void

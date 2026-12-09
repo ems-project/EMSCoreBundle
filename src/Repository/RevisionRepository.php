@@ -905,7 +905,7 @@ class RevisionRepository extends ServiceEntityRepository
      *
      * @return Revision[]
      */
-    public function getAvailableRevisionsForRelease(int $from, int $size, Release $release, array $contentTypes, ?string $orderField, string $orderDirection, string $searchValue): array
+    public function getAvailableRevisionsForRelease(int $from, int $size, Release $release, array $contentTypes, ?string $orderField, \SortDirection $orderDirection, string $searchValue): array
     {
         $qb = $this->getCompareQueryBuilder($release->getEnvironmentSource()->getId(), $release->getEnvironmentTarget()->getId(), $contentTypes, $release->getRevisionsOuuids(), $searchValue);
         if ($orderField) {

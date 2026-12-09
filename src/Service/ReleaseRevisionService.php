@@ -43,7 +43,7 @@ final readonly class ReleaseRevisionService implements QueryServiceInterface, En
      * @return Revision[]
      */
     #[\Override]
-    public function query(int $from, int $size, ?string $orderField, string $orderDirection, string $searchValue, $context = null): array
+    public function query(int $from, int $size, ?string $orderField, \SortDirection $orderDirection, string $searchValue, $context = null): array
     {
         if (!$context instanceof Release) {
             throw new \RuntimeException('Unexpected release object');

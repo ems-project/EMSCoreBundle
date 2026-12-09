@@ -121,7 +121,7 @@ class RevisionDraftsDataTableType extends AbstractTableType implements QueryServ
     }
 
     #[\Override]
-    public function query(int $from, int $size, ?string $orderField, string $orderDirection, string $searchValue, mixed $context = null): array
+    public function query(int $from, int $size, ?string $orderField, \SortDirection $orderDirection, string $searchValue, mixed $context = null): array
     {
         if (!$context instanceof ContentType) {
             throw new \RuntimeException('Unexpected context');

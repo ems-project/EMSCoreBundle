@@ -76,7 +76,9 @@ class QueryTable extends TableAbstract
     {
         $idPropertyAccessor = new PropertyAccessor();
 
-        foreach ($this->service->query($this->getFrom(), $this->getSize(), $this->getOrderField(), $this->getOrderDirection(), $this->getSearchValue(), $this->context) as $data) {
+        $sort = 'asc' === $this->getOrderDirection() ? \SortDirection::Ascending : \SortDirection::Descending;
+
+        foreach ($this->service->query($this->getFrom(), $this->getSize(), $this->getOrderField(), $sort, $this->getSearchValue(), $this->context) as $data) {
             if ($data instanceof EntityInterface) {
                 $id = $idPropertyAccessor->getValue($data, $this->idField);
 

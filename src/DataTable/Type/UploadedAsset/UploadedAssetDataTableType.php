@@ -174,7 +174,7 @@ class UploadedAssetDataTableType extends AbstractTableType implements QueryServi
     }
 
     #[\Override]
-    public function query(int $from, int $size, ?string $orderField, string $orderDirection, string $searchValue, mixed $context = null): array
+    public function query(int $from, int $size, ?string $orderField, \SortDirection $orderDirection, string $searchValue, mixed $context = null): array
     {
         $qb = $this->createQueryBuilder($searchValue);
         $qb

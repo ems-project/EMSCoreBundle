@@ -11,7 +11,7 @@ interface QueryServiceInterface
     /**
      * @return mixed[]
      */
-    public function query(int $from, int $size, ?string $orderField, string $orderDirection, string $searchValue, mixed $context = null): array;
+    public function query(int $from, int $size, ?string $orderField, \SortDirection $orderDirection, string $searchValue, mixed $context = null): array;
 
     public function countQuery(string $searchValue = '', mixed $context = null): int;
 }

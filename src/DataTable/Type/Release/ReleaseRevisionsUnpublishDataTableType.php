@@ -132,7 +132,7 @@ class ReleaseRevisionsUnpublishDataTableType extends AbstractTableType implement
     }
 
     #[\Override]
-    public function query(int $from, int $size, ?string $orderField, string $orderDirection, string $searchValue, mixed $context = null): array
+    public function query(int $from, int $size, ?string $orderField, \SortDirection $orderDirection, string $searchValue, mixed $context = null): array
     {
         $search = $this->search($context, $searchValue);
         $search->setFrom($from);

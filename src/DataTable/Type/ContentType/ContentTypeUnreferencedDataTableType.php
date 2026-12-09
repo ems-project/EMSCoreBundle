@@ -71,7 +71,7 @@ class ContentTypeUnreferencedDataTableType extends AbstractTableType implements 
     }
 
     #[\Override]
-    public function query(int $from, int $size, ?string $orderField, string $orderDirection, string $searchValue, mixed $context = null): array
+    public function query(int $from, int $size, ?string $orderField, \SortDirection $orderDirection, string $searchValue, mixed $context = null): array
     {
         $dataSource = $this->getDataSource($searchValue);
 

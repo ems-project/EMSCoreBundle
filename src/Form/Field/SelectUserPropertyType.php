@@ -26,6 +26,12 @@ final class SelectUserPropertyType extends AbstractType
     }
 
     #[\Override]
+    public function getBlockPrefix(): string
+    {
+        return 'ems_select_user_property';
+    }
+
+    #[\Override]
     public function getParent(): string
     {
         return ChoiceType::class;

@@ -23,6 +23,12 @@ class ObjectPickerType extends ChoiceType
     }
 
     #[\Override]
+    public function getBlockPrefix(): string
+    {
+        return 'ems_object_picker';
+    }
+
+    #[\Override]
     public function getParent(): string
     {
         return ChoiceType::class;

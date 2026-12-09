@@ -71,25 +71,8 @@ class CollectionItemFieldType extends DataFieldType
             ],
         ]);
 
-        /** @var FieldType $fieldType */
-        foreach ($fieldType->getChildren() as $fieldType) {
-            if (!$fieldType->getDeleted()) {
-                /* merge the default options with the ones specified by the user */
-                $options = \array_merge([
-                    'metadata' => $fieldType,
-                    'label' => false,
-                    'migration' => $options['migration'],
-                    'with_warning' => $options['with_warning'],
-                    'raw_data' => $options['raw_data'],
-                    'disabled_fields' => $options['disabled_fields'],
-                    'referrer-ems-id' => $options['referrer-ems-id'],
-                    'locale' => $options['locale'],
-                ], $fieldType->getDisplayOptions());
-                $builder->add($fieldType->getName(), $fieldType->getType(), $options);
-                $builder->get($fieldType->getName())
-                    ->addViewTransformer(new DataFieldViewTransformer($fieldType, $this->formRegistry))
-                    ->addModelTransformer(new DataFieldModelTransformer($fieldType, $this->formRegistry));
-            }
+        foreach ($fieldType->getChildren() as $child) {
+            $this->buildChildForm($child, $options, $builder);
         }
     }
 

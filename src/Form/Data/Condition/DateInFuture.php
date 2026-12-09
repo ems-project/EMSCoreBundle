@@ -25,8 +25,8 @@ class DateInFuture implements ConditionInterface
             return false;
         }
 
-        if ($date instanceof \DateTime) {
-            return $date > new \DateTime('now');
+        if ($date instanceof \DateTimeImmutable) {
+            return $date > new \DateTimeImmutable('now');
         }
 
         throw new \RuntimeException('Unexpected error in data format');

@@ -496,6 +496,11 @@ class FieldType extends JsonDeserializer implements \JsonSerializable
                 continue;
             }
             $labelKey = \substr($key, 0, -\strlen('Translations'));
+            $defaultValue = $this->getDisplayOption($labelKey);
+            if ([] === $value && (null === $defaultValue || '' === $defaultValue)) {
+                unset($options[$key]);
+                continue;
+            }
             $options[$labelKey] = $this->translate($labelKey, $user)->getLabel();
             unset($options[$key]);
         }

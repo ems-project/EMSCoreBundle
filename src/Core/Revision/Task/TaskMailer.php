@@ -80,7 +80,7 @@ class TaskMailer
         }
 
         $documentUrls = \array_reduce($revisions, function ($carry, Revision $r) {
-            $carry[$r->getOuuid()] = $this->getDocumentUrl($r);
+            $carry[$r->giveOuuid()] = $this->getDocumentUrl($r);
 
             return $carry;
         }, []);

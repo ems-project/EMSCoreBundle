@@ -519,7 +519,7 @@ class DataController extends AbstractController
             $objectArray = $revision->getRawData();
             $revision->setRawData($backup);
 
-            $now = new \DateTime();
+            $now = new \DateTimeImmutable();
             $revision->setAutoSaveAt($now);
             $revision->setDraftSaveDate($now);
             $user = $this->getUser();

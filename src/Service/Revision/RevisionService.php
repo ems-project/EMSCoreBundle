@@ -331,7 +331,7 @@ class RevisionService implements RevisionServiceInterface
     public function save(Revision $revision, array $rawData): void
     {
         if ($revision->getDraft()) {
-            $revision->setDraftSaveDate(new \DateTime());
+            $revision->setDraftSaveDate(new \DateTimeImmutable());
         } else {
             $revision->setDraftSaveDate(null);
         }
@@ -363,7 +363,7 @@ class RevisionService implements RevisionServiceInterface
 
         $validatedAutoSaveData = $revision->setData($form->get('data')->getData())->getRawData();
 
-        $now = new \DateTime();
+        $now = new \DateTimeImmutable();
         $revision
             ->setRawData($originalRawData)
             ->setDraftSaveDate($now)

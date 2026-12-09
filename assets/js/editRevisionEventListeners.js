@@ -6,7 +6,7 @@ let ckconfig = false;
 function editRevisionEventListeners(target, onChangeCallback = null){
     new EmsListeners(target.get(0), onChangeCallback);
 
-    target.get(0).addEventListener('emsChangeEvent', () => {
+    target.get(0).addEventListener('ems:change', () => {
         if (onChangeCallback) {
             onChangeCallback();
         }

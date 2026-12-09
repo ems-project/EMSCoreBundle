@@ -26,7 +26,7 @@ class Revision implements EntityInterface, \Stringable
     use CreatedModifiedTrait;
     use IdentifierIntegerTrait;
 
-    private ?\DateTime $autoSaveAt = null;
+    private ?\DateTimeImmutable $autoSaveAt = null;
     private bool $archived = false;
     private bool $deleted = false;
     private ?ContentType $contentType = null;
@@ -61,7 +61,7 @@ class Revision implements EntityInterface, \Stringable
     private ?UuidInterface $versionUuid = null;
     private ?string $versionTag = null;
     private ?string $versionNextTag = null;
-    private ?\DateTime $draftSaveDate = null;
+    private ?\DateTimeImmutable $draftSaveDate = null;
     /** @var Collection<int, ReleaseRevision> */
     private Collection $releases;
     private bool $selfUpdate = false;
@@ -688,14 +688,14 @@ class Revision implements EntityInterface, \Stringable
         });
     }
 
-    public function setAutoSaveAt(\DateTime $autoSaveAt): self
+    public function setAutoSaveAt(\DateTimeImmutable $autoSaveAt): self
     {
         $this->autoSaveAt = $autoSaveAt;
 
         return $this;
     }
 
-    public function getAutoSaveAt(): ?\DateTime
+    public function getAutoSaveAt(): ?\DateTimeImmutable
     {
         return $this->autoSaveAt;
     }
@@ -976,12 +976,12 @@ class Revision implements EntityInterface, \Stringable
         $this->rawData[$fieldName] = $date->format($versioning->dateFormat());
     }
 
-    public function getDraftSaveDate(): ?\DateTime
+    public function getDraftSaveDate(): ?\DateTimeImmutable
     {
         return $this->draftSaveDate;
     }
 
-    public function setDraftSaveDate(?\DateTime $draftSaveDate): self
+    public function setDraftSaveDate(?\DateTimeImmutable $draftSaveDate): self
     {
         $this->draftSaveDate = $draftSaveDate;
 

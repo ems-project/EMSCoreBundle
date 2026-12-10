@@ -12,14 +12,6 @@ return function (RoutingConfigurator $routes): void {
         ->controller([StylesetController::class, 'iframe'])
         ->methods(['GET']);
 
-    $routes->add('emsco_wysiwyg_styleset_prefixed_css', '/styleset/prefixed-css/{name}.css')
-        ->controller([StylesetController::class, 'prefixedCSS'])
-        ->methods(['GET']);
-
-    $routes->add('emsco_wysiwyg_styleset_all_prefixed_css', '/styleset/all-prefixed-css.css')
-        ->controller([StylesetController::class, 'allPrefixedCSS'])
-        ->methods(['GET']);
-
     // AJAX Paste
     $routes->add('emsco_wysiwyg_ajax_paste', '/ajax/{wysiwygProfileId}/paste')
         ->controller([AjaxPasteController::class, '__invoke'])

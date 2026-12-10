@@ -816,7 +816,6 @@ return static function (ContainerConfigurator $container) {
         ->public()
         ->args([
             service('ems.service.wysiwyg_styles_set'),
-            service('ems_common.storage.manager'),
             '%ems_core.template_namespace%',
         ])
         ->call('setContainer')

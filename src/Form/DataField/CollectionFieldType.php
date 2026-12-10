@@ -242,7 +242,7 @@ class CollectionFieldType extends DataFieldType
     #[\Override]
     public function getBlockPrefix(): string
     {
-        return 'collectionfieldtype';
+        return 'collection_field_type';
     }
 
     #[\Override]

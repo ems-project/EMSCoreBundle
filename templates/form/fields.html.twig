@@ -365,14 +365,14 @@
 
 {% block holder_label -%}{%- endblock holder_label %}
 
-{% block collectionfieldtype_label -%}
+{% block collection_field_type_label -%}
 	{% if data.fieldType.displayOptions.label is defined  %}
 		{% if data.fieldType.displayOptions.icon is defined %}
 			<i class="{{ data.fieldType.displayOptions.icon }}"></i>&nbsp;
 		{% endif %}
 		<label>{{ data.fieldType.displayOptions.label }}</label>
 	{% endif %}
-{%- endblock collectionfieldtype_label %}
+{%- endblock collection_field_type_label %}
 
 {%- block collectionitemtype_label -%}
 	{% if form.parent.vars.icon is defined %}<i class="{{ form.parent.vars.icon }}"></i>&nbsp;{% endif %}
@@ -589,7 +589,7 @@
 {%- endblock tabsfieldtype_widget %}
 
 
-{% block collectionfieldtype_widget -%}
+{% block collection_field_type_widget -%}
 	<div class="collection-panel"
 		 data-name="{{ form.vars.name }}"
 		 data-id="{{ form.vars.id }}"
@@ -614,9 +614,9 @@
 			</div>
 		</div>
 	</div>
-{%- endblock collectionfieldtype_widget %}
+{%- endblock collection_field_type_widget %}
 
-{% block collectionfieldtype_row -%}
+{% block collection_field_type_row -%}
     {% set collapsible = form.vars.data.fieldType.displayOptions.collapsible|default(false) %}
 {# <div class="form-group{% if class %} {{ class }}{% else %} col-xs-12 {% endif %}{% if (not compound or force_error|default(false)) and not valid %} has-error{% endif %}">#}
 	<div class="panel panel-default {% if collapsible %}collapsible-collection{% endif %}">
@@ -640,7 +640,7 @@
 		{{- form_errors(form) -}}
 	</div>
 {# </div>#}
-{% endblock collectionfieldtype_row %}
+{% endblock collection_field_type_row %}
 
 {% block collectionitemtype_row -%}
 {% set collapsible = form.parent.vars.data.fieldType.displayOptions.collapsible|default(false) %}

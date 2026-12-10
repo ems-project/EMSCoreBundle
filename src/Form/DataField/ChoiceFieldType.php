@@ -22,8 +22,6 @@ use function Symfony\Component\Translation\t;
 
 class ChoiceFieldType extends DataFieldType
 {
-    private ?int $fakeIndex = null;
-
     #[\Override]
     public function generateMcpSchema(FieldType $fieldType, callable $buildObjectSchema, bool $isOutputSchema = false): array
     {
@@ -72,19 +70,6 @@ class ChoiceFieldType extends DataFieldType
     }
 
     /**
-     * @return array<string, string>
-     */
-    public function choiceAttr(mixed $choiceValue, mixed $key, mixed $value): array
-    {
-        $out = [];
-        if (null !== $this->fakeIndex && \is_int($choiceValue) && $choiceValue >= $this->fakeIndex) {
-            $out['class'] = 'input-to-hide';
-        }
-
-        return $out;
-    }
-
-    /**
      * @param FormBuilderInterface<mixed> $builder
      * @param array<string, mixed>        $options
      */
@@ -104,7 +89,6 @@ class ChoiceFieldType extends DataFieldType
             'multiple' => $options['multiple'],
             'expanded' => $options['expanded'],
             'placeholder' => $options['placeholder'] ?? '',
-            'choice_attr' => $this->choiceAttr(...),
         ]);
     }
 
@@ -118,8 +102,6 @@ class ChoiceFieldType extends DataFieldType
         parent::buildView($view, $form, $options);
         $view->vars['attr'] = [
             'disabled' => $this->isDisabled($options),
-            'data-linked-collection' => $options['linked_collection'],
-            'data-collection-label-field' => $options['collection_label_field'],
             'data-multiple' => $options['multiple'],
             'data-expanded' => $options['expanded'],
             'class' => 'ems-choice-field-type'.($options['select2'] ? ' select2' : ''),
@@ -136,8 +118,6 @@ class ChoiceFieldType extends DataFieldType
         $resolver->setDefault('multiple', false);
         $resolver->setDefault('expanded', false);
         $resolver->setDefault('select2', false);
-        $resolver->setDefault('linked_collection', false);
-        $resolver->setDefault('collection_label_field', false);
         $resolver->setDefault('placeholder', null);
     }
 
@@ -159,10 +139,6 @@ class ChoiceFieldType extends DataFieldType
         ])->add('labels', TextareaType::class, [
             'required' => false,
         ])->add('placeholder', TextType::class, [
-            'required' => false,
-        ])->add('linked_collection', TextType::class, [
-            'required' => false,
-        ])->add('collection_label_field', TextType::class, [
             'required' => false,
         ]);
 
@@ -262,22 +238,6 @@ class ChoiceFieldType extends DataFieldType
                 } else {
                     $choices[$value] = $value;
                 }
-            }
-        }
-
-        if (\is_string($options['linked_collection'] ?? null)) {
-            $idx = 0;
-            if (\is_array($options['raw_data'][$options['linked_collection']] ?? null)) {
-                foreach ($options['raw_data'][$options['linked_collection']] as $idx => $child) {
-                    $choices['#'.$idx.': '.((null !== ($child[$options['collection_label_field'] ?? 'label'] ?? null)) ? $child[$options['collection_label_field']] : '')] = $idx;
-                }
-                ++$idx;
-            }
-
-            $this->fakeIndex = $idx;
-
-            for ($i = 0; $i < 50; ++$i) {
-                $choices['[ems_hide_input]'.($idx + $i)] = $idx + $i;
             }
         }
 

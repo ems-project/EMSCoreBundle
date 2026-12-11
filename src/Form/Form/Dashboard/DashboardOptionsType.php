@@ -186,7 +186,7 @@ class DashboardOptionsType extends AbstractType
                 'allow_delete' => true,
                 'entry_type' => SearchFilterType::class,
                 'attr' => [
-                    'class' => 'a2lix_lib_sf_collection',
+                    'class' => 'symfony-collection',
                     'data-lang-add' => t('action.add_type', ['type' => 'filter'], 'emsco-core'),
                     'data-lang-remove' => t('action.remove_type', ['type' => 'filter'], 'emsco-core'),
                     'data-entry-remove-class' => 'btn btn-sm btn-danger',
@@ -201,7 +201,7 @@ class DashboardOptionsType extends AbstractType
                 'allow_delete' => true,
                 'entry_type' => SortOptionType::class,
                 'attr' => [
-                    'class' => 'a2lix_lib_sf_collection',
+                    'class' => 'symfony-collection',
                     'data-lang-add' => t('action.add_type', ['type' => 'sort_option'], 'emsco-core'),
                     'data-lang-remove' => t('action.remove_type', ['type' => 'sort_option'], 'emsco-core'),
                     'data-entry-remove-class' => 'btn btn-sm btn-danger',
@@ -213,7 +213,7 @@ class DashboardOptionsType extends AbstractType
                 'allow_delete' => true,
                 'entry_type' => AggregateOptionType::class,
                 'attr' => [
-                    'class' => 'a2lix_lib_sf_collection',
+                    'class' => 'symfony-collection',
                     'data-lang-add' => t('action.add_type', ['type' => 'aggregate_option'], 'emsco-core'),
                     'data-lang-remove' => t('action.remove_type', ['type' => 'aggregate_option'], 'emsco-core'),
                     'data-entry-remove-class' => 'btn btn-sm btn-danger',
@@ -225,7 +225,7 @@ class DashboardOptionsType extends AbstractType
                 'allow_delete' => true,
                 'entry_type' => SearchFieldOptionType::class,
                 'attr' => [
-                    'class' => 'a2lix_lib_sf_collection',
+                    'class' => 'symfony-collection',
                     'data-lang-add' => t('action.add_type', ['type' => 'search_field_option'], 'emsco-core'),
                     'data-lang-remove' => t('action.remove_type', ['type' => 'search_field_option'], 'emsco-core'),
                     'data-entry-remove-class' => 'btn btn-sm btn-danger',

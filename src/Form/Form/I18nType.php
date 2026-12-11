@@ -36,7 +36,7 @@ class I18nType extends AbstractType
                 'allow_add' => true,
                 'allow_delete' => true,
                 'attr' => [
-                    'class' => 'a2lix_lib_sf_collection',
+                    'class' => 'symfony-collection',
                     'data-lang-add' => t('action.add_type', ['type' => 'translation'], 'emsco-core'),
                     'data-lang-remove' => t('action.remove_type', ['type' => 'translation'], 'emsco-core'),
                     'data-entry-remove-class' => 'btn btn-sm btn-danger',

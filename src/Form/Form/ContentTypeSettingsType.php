@@ -42,7 +42,7 @@ class ContentTypeSettingsType extends AbstractType
                 'label' => t('field.titles', [], 'emsco-core'),
                 'entry_type' => TextType::class,
                 'attr' => [
-                    'class' => 'a2lix_lib_sf_collection',
+                    'class' => 'symfony-collection',
                     'data-lang-add' => 'Add title',
                     'data-lang-remove' => 'X',
                     'data-entry-remove-class' => 'btn btn-danger',
@@ -59,7 +59,7 @@ class ContentTypeSettingsType extends AbstractType
                 'label' => t('field.helptexts', [], 'emsco-core'),
                 'entry_type' => TextType::class,
                 'attr' => [
-                    'class' => 'a2lix_lib_sf_collection',
+                    'class' => 'symfony-collection',
                     'data-lang-add' => 'Add help-text',
                     'data-lang-remove' => 'X',
                     'data-entry-remove-class' => 'btn btn-danger',

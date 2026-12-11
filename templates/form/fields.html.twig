@@ -31,9 +31,12 @@
 {%- endblock cancel_widget -%}
 
 {%- block user_options_row -%}
-	{%- if form.children|length > 0 -%}
-		{{ parent() }}
-	{%- endif -%}
+    {%- if form.children|length > 0 -%}
+        {{ form_label(form) }}
+    {%- endif -%}
+    {%- for c in form.children|default([]) -%}
+        {{ form_row(c) }}
+    {%- endfor -%}
 {%- endblock user_options_row -%}
 
 {# Widgets #}

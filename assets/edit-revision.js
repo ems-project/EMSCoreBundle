@@ -31,10 +31,6 @@ function onFormChange(event, allowAutoPublish){
 
     synch = false;
 
-    updateChoiceFieldTypes();
-    updateCollectionLabel();
-
-
     if(waitingResponse) {
         return;
         //abort the request might be an option, but it overloads the server

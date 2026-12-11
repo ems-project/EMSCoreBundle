@@ -30,7 +30,7 @@ class ContentTypeVersioningType extends AbstractType
                 'label' => t('field.tags', [], 'emsco-core'),
                 'entry_type' => TextType::class,
                 'attr' => [
-                    'class' => 'a2lix_lib_sf_collection',
+                    'class' => 'symfony-collection',
                     'data-lang-add' => 'Add version',
                     'data-lang-remove' => 'X',
                     'data-entry-remove-class' => 'btn btn-danger',

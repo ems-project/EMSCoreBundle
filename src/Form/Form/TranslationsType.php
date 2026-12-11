@@ -106,7 +106,7 @@ final class TranslationsType extends AbstractType
                 'label' => false,
             ],
             'attr' => [
-                'class' => 'a2lix_lib_sf_collection',
+                'class' => 'symfony-collection',
                 'data-lang-add' => t('action.add_type', ['type' => 'translation'], 'emsco-core'),
                 'data-lang-remove' => t('action.remove_type', ['type' => 'translation'], 'emsco-core'),
                 'data-entry-remove-class' => 'btn btn-sm btn-danger',

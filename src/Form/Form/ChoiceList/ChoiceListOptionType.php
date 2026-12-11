@@ -179,7 +179,7 @@ final class ChoiceListOptionType extends AbstractType
             'allow_delete' => true,
             'required' => false,
             'attr' => [
-                'class' => 'a2lix_lib_sf_collection',
+                'class' => 'symfony-collection',
                 'data-lang-add' => t('action.add_type', ['type' => 'group'], 'emsco-core'),
                 'data-lang-remove' => t('action.remove_type', ['type' => 'group'], 'emsco-core'),
                 'data-entry-remove-class' => 'btn btn-sm btn-danger',
@@ -197,7 +197,7 @@ final class ChoiceListOptionType extends AbstractType
             'allow_delete' => true,
             'required' => false,
             'attr' => [
-                'class' => 'a2lix_lib_sf_collection',
+                'class' => 'symfony-collection',
                 'data-lang-add' => t('action.add_type', ['type' => 'choice'], 'emsco-core'),
                 'data-lang-remove' => t('action.remove_type', ['type' => 'choice'], 'emsco-core'),
                 'data-entry-remove-class' => 'btn btn-sm btn-danger',

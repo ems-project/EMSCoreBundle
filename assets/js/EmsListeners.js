@@ -781,7 +781,7 @@ export default class EmsListeners {
 
     addA2LixLibSfCollection()
     {
-        jquery(this.target).find('.a2lix_lib_sf_collection').each(function () {
+        jquery(this.target).find('.symfony-collection').each(function () {
             const langRemove = $(this).data('lang-remove')
             a2lix_lib.sfCollection.init({
                 collectionsSelector: '#' + $(this).attr('id'),

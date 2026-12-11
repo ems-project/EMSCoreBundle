@@ -188,7 +188,7 @@ class FilterOptionsType extends AbstractType
         ])->add('synonyms', CollectionType::class, [
             'entry_type' => TextType::class,
             'attr' => [
-                'class' => 'a2lix_lib_sf_collection filter_option fields-to-display-for fields-to-display-for-synonym',
+                'class' => 'symfony-collection filter_option fields-to-display-for fields-to-display-for-synonym',
                 'data-lang-add' => 'Add synonyms',
                 'data-entry-remove-class' => 'btn btn-danger',
             ],

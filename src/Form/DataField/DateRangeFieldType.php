@@ -40,7 +40,7 @@ class DateRangeFieldType extends DataFieldType
     #[\Override]
     public function getLabel(): TranslatableMessage
     {
-        return t('field_type.date', [], 'emsco-core');
+        return t('field_type.date_range', [], 'emsco-core');
     }
 
     #[\Override]

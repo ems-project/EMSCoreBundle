@@ -641,6 +641,7 @@ field_type:
     copy_to: 'Elasticsearch copy_to field'
     data_link: 'Link to data object(s)'
     date: 'Date field'
+    date_range: 'Date Range field'
     date_time: 'Date Time Field'
     email: 'Email field'
     form: 'Refers to a form entity'
@@ -1462,12 +1463,6 @@ title:
     systems_status: "Systems' status"
     systems_status_tagline: 'Is everything working as expected?'
     task_modal: 'Task: {title}'
-    total: |-
-        {count, plural,
-            =0 {No result}
-            =1 {1 result}
-            other {# results}
-        }
     user_list: 'User list'
     user_not_in_group: 'User not in group'
     users_in_group: 'Users in group'

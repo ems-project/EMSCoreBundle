@@ -646,6 +646,7 @@ field_type:
     copy_to: 'Champ Elasticsearch copy_to'
     data_link: 'Lien vers un ou plusieurs objets de données'
     date: 'Champ de date'
+    date_range: 'Champ de période'
     date_time: 'Champ de date et d’heure'
     email: 'Champ d’adresse e-mail'
     form: 'Référence à une entité de formulaire'
@@ -1467,12 +1468,6 @@ title:
     systems_status: 'Statut des systèmes'
     systems_status_tagline: 'Est-ce que tout fonctionne comme prévu ?'
     task_modal: 'Tâche : {title}'
-    total: |-
-        {count, plural,
-            =0 {Pas de résultat}
-            =1 {1 résultat}
-            other {# résultats}
-        }
     user_list: 'Liste des utilisateurs'
     user_not_in_group: 'Utilisateur hors du groupe'
     users_in_group: 'Utilisateurs dans le groupe'

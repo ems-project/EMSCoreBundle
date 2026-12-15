@@ -68,6 +68,7 @@ use EMS\CoreBundle\Command\User\RemoveGroupFromUserCommand;
 use EMS\CoreBundle\Command\User\UpdateUserOptionCommand;
 use EMS\CoreBundle\Command\Webhook\DispatchWebhookCommand;
 use EMS\CoreBundle\Command\Xliff\ExtractCommand;
+use EMS\CoreBundle\Command\Xliff\PreTranslateCommand;
 use EMS\CoreBundle\Command\Xliff\UpdateCommand;
 use EMS\CoreBundle\Repository\RevisionRepository;
 
@@ -541,5 +542,8 @@ return static function (ContainerConfigurator $container) {
 
     $services->set(DispatchWebhookCommand::class)
         ->args([service('emsco.service.webhook')])
+        ->tag('console.command');
+
+    $services->set(PreTranslateCommand::class)
         ->tag('console.command');
 };

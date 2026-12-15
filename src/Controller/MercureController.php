@@ -6,20 +6,26 @@ namespace EMS\CoreBundle\Controller;
 
 use EMS\CoreBundle\Core\Mercure\MercureService;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Mercure\Authorization;
 
 class MercureController
 {
     public function __construct(
         private readonly MercureService $mercureService,
+        private readonly Authorization $authorization,
     ) {
     }
 
-    public function getToken(): JsonResponse
+    public function getToken(Request $request): JsonResponse
     {
+        $topics = $this->mercureService->getTopics();
+
+        $this->authorization->setCookie($request, $topics);
+
         return new JsonResponse([
-            'token' => $this->mercureService->generateToken(),
             'url' => $this->mercureService->getPublicUrl(),
-            'topics' => $this->mercureService->getTopics(),
+            'topics' => $topics,
         ]);
     }
 }

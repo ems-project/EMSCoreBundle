@@ -37,7 +37,7 @@
         "symfony/form": "7.4.*",
         "symfony/ldap": "7.4.*",
         "symfony/mailer": "7.4.*",
-        "symfony/mercure-bundle": "^0.3.9",
+        "symfony/mercure-bundle": "^0.7.0",
         "symfony/messenger": "7.4.*",
         "symfony/monolog-bridge": "7.4.*",
         "symfony/redis-messenger": "7.4.*",

@@ -7,35 +7,18 @@ namespace EMS\CoreBundle\Core\Mercure;
 use EMS\CoreBundle\Core\User\UserManager;
 use EMS\CoreBundle\Entity\User;
 use EMS\Helpers\Standard\Json;
-use Lcobucci\JWT\Token\RegisteredClaims;
 use Symfony\Component\Mercure\HubInterface;
-use Symfony\Component\Mercure\Jwt\TokenFactoryInterface;
 use Symfony\Component\Mercure\Update;
 
 use function Symfony\Component\String\u;
 
 class MercureService
 {
-    private const string TOKEN_EXPIRATION_TIME = '+1 hour';
-
     public function __construct(
         private readonly HubInterface $mercureHub,
         private readonly UserManager $userManager,
         private readonly string $userUrl,
     ) {
-    }
-
-    public function generateToken(): string
-    {
-        $now = new \DateTimeImmutable('now');
-
-        return $this->getTokenFactory()->create(
-            subscribe: $this->getTopics(),
-            additionalClaims: [
-                RegisteredClaims::ISSUED_AT => $now,
-                RegisteredClaims::EXPIRATION_TIME => $now->modify(self::TOKEN_EXPIRATION_TIME),
-            ],
-        );
     }
 
     private function getBaseUrl(): string
@@ -50,15 +33,6 @@ class MercureService
     public function getPublicUrl(): string
     {
         return $this->mercureHub->getPublicUrl();
-    }
-
-    private function getTokenFactory(): TokenFactoryInterface
-    {
-        if (null === $factory = $this->mercureHub->getFactory()) {
-            throw new \RuntimeException('No factory was provided');
-        }
-
-        return $factory;
     }
 
     /**

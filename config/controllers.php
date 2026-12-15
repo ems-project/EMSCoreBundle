@@ -89,6 +89,7 @@ use EMS\CoreBundle\Service\EnvironmentService;
 use Mcp\Server;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Nyholm\Psr7Server\ServerRequestCreator;
+use Symfony\Component\Mercure\Authorization;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();
@@ -862,7 +863,10 @@ return static function (ContainerConfigurator $container) {
 
     $services->set(MercureController::class)
         ->public()
-        ->args([service('emsco.core_mercure.mercure_service')])
+        ->args([
+            service('emsco.core_mercure.mercure_service'),
+            service(Authorization::class),
+        ])
         ->tag('controller.service_arguments');
 
     $services->set(NotificationController::class)

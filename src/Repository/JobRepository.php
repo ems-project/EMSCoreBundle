@@ -57,6 +57,21 @@ class JobRepository extends EntityRepository
         return (int) $qb->getQuery()->getSingleScalarResult();
     }
 
+    public function countInProgress(?string $tag): int
+    {
+        $qb = $this->createQueryBuilder('job')->select('COUNT(job)');
+        $qb->andWhere($qb->expr()->eq('job.started', $qb->expr()->literal(true)));
+        $qb->andWhere($qb->expr()->eq('job.done', $qb->expr()->literal(false)));
+        if (null !== $tag) {
+            $qb->andWhere($qb->expr()->eq('job.tag', ':tag'));
+            $qb->setParameter('tag', $tag);
+        } else {
+            $qb->andWhere($qb->expr()->isNull('job.tag'));
+        }
+
+        return (int) $qb->getQuery()->getSingleScalarResult();
+    }
+
     /**
      * @return Job[]
      */

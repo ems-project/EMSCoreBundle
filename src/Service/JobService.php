@@ -123,6 +123,11 @@ class JobService implements EntityServiceInterface
         return $this->repository->countFailedJobs();
     }
 
+    public function countInProgress(?string $tag): int
+    {
+        return $this->repository->countInProgress($tag);
+    }
+
     public function newJob(UserInterface $user): Job
     {
         $job = new Job();

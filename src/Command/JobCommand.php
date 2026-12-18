@@ -122,6 +122,9 @@ class JobCommand extends AbstractCoreCommand
             return false;
         }
         foreach ($this->runnerManager->getTags() as $tag) {
+            if (!$this->runnerManager->canStartRunner($tag, $this->jobService->countInProgress($tag))) {
+                continue;
+            }
             $nextJob = $this->jobService->nextJob($tag);
             if (null === $nextJob) {
                 continue;

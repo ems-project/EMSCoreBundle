@@ -63,10 +63,10 @@ class JobRepository extends EntityRepository
         $qb->andWhere($qb->expr()->eq('job.started', $qb->expr()->literal(true)));
         $qb->andWhere($qb->expr()->eq('job.done', $qb->expr()->literal(false)));
         if (null !== $tag) {
-            $qb->andWhere($qb->expr()->eq('job.tags', ':tags'));
-            $qb->setParameter('tags', $tag);
+            $qb->andWhere($qb->expr()->eq('job.tag', ':tag'));
+            $qb->setParameter('tag', $tag);
         } else {
-            $qb->andWhere($qb->expr()->isNull('job.tags'));
+            $qb->andWhere($qb->expr()->isNull('job.tag'));
         }
 
         return (int) $qb->getQuery()->getSingleScalarResult();

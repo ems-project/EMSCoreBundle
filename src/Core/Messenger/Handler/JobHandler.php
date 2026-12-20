@@ -36,6 +36,8 @@ readonly class JobHandler
 
         try {
             $runnerId = $this->runnerManager->delegateJob($tag, (string) $job->getId(), $job->getCommand());
+            $job->setRunnerId($runnerId);
+            $this->service->save($job);
             $this->logger->info('job_handler.runner_started', ['jobId' => $runnerId]);
         } catch (RunnerNotFoundException) {
             $this->logger->info('job_handler.runner_not_found', ['tag' => $tag]);

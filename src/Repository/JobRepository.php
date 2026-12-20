@@ -68,7 +68,8 @@ class JobRepository extends ServiceEntityRepository
     public function countInProgress(?string $tag): int
     {
         $qb = $this->createQueryBuilder('job')->select('COUNT(job)');
-        $qb->andWhere($qb->expr()->eq('job.started', $qb->expr()->literal(true)));
+        $qb->orWhere($qb->expr()->eq('job.started', $qb->expr()->literal(true)));
+        $qb->orWhere($qb->expr()->isNotNull('job.runnerId'));
         $qb->andWhere($qb->expr()->eq('job.done', $qb->expr()->literal(false)));
         if (null !== $tag) {
             $qb->andWhere($qb->expr()->eq('job.tag', ':tag'));
@@ -183,5 +184,35 @@ class JobRepository extends ServiceEntityRepository
             $qb->andWhere($or)
                 ->setParameter(':term', '%'.$searchValue.'%');
         }
+    }
+
+    public function next(?string $tag): ?Job
+    {
+        $qb = $this->createQueryBuilder('job');
+        $qb->andWhere($qb->expr()->eq('job.started', $qb->expr()->literal(false)));
+        $qb->andWhere($qb->expr()->eq('job.done', $qb->expr()->literal(false)));
+        $qb->andWhere($qb->expr()->isNull('job.runnerId'));
+        if (null !== $tag) {
+            $qb->andWhere($qb->expr()->eq('job.tag', ':tag'))
+                ->setParameter('tag', $tag);
+        } else {
+            $qb->andWhere($qb->expr()->isNull('job.tag'));
+        }
+        $qb->orderBy('job.created', 'ASC');
+        $qb->setMaxResults(1);
+
+        return $qb->getQuery()->getOneOrNullResult();
+    }
+
+    /**
+     * @return Job[]
+     */
+    public function getActiveDelegatedJobs(): array
+    {
+        $qb = $this->createQueryBuilder('job');
+        $qb->andWhere($qb->expr()->eq('job.done', $qb->expr()->literal(false)));
+        $qb->andWhere($qb->expr()->isNotNull('job.runnerId'));
+
+        return $qb->getQuery()->execute();
     }
 }

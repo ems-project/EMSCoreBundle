@@ -24,6 +24,7 @@ class Job extends JsonDeserializer implements \JsonSerializable, EntityInterface
     /** @var string|null */
     protected $command;
     protected ?string $tag = null;
+    private ?string $runnerId = null;
 
     public function __construct()
     {
@@ -149,5 +150,15 @@ class Job extends JsonDeserializer implements \JsonSerializable, EntityInterface
     public function setTag(?string $tag): void
     {
         $this->tag = $tag;
+    }
+
+    public function getRunnerId(): ?string
+    {
+        return $this->runnerId;
+    }
+
+    public function setRunnerId(?string $runnerId): void
+    {
+        $this->runnerId = $runnerId;
     }
 }

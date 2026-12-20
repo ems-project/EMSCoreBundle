@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace EMS\CoreBundle\Command;
 
 use EMS\CommonBundle\Runner\RunnerManager;
+use EMS\CommonBundle\Runner\RunnerStatus;
 use EMS\CoreBundle\Commands;
 use EMS\CoreBundle\Entity\Job;
 use EMS\CoreBundle\Service\JobService;
@@ -64,6 +65,8 @@ class JobCommand extends AbstractCoreCommand
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->io->title('EMSCO - Job - Run');
+
+        $this->updateDelegatedJob();
 
         if ($this->processReleases() || $this->processNextJob() || $this->processNextScheduledJob() || $this->processNextScheduledRunner()) {
             return self::EXECUTE_SUCCESS;
@@ -130,7 +133,9 @@ class JobCommand extends AbstractCoreCommand
                 continue;
             }
             $runnerId = $this->runnerManager->delegateJob($tag, (string) $nextJob->getId(), $nextJob->getCommand());
-            $this->io->title(\sprintf('Runner with ID: %d has been initialized', $runnerId));
+            $nextJob->setRunnerId($runnerId);
+            $this->jobService->save($nextJob);
+            $this->io->title(\sprintf('Runner with ID: %s has been initialized', $runnerId));
             $this->getListing($nextJob);
 
             return true;
@@ -196,13 +201,18 @@ class JobCommand extends AbstractCoreCommand
     private function processNextScheduledRunner(): bool
     {
         foreach ($this->runnerManager->getTags() as $tag) {
+            if (!$this->runnerManager->canStartRunner($tag, $this->jobService->countInProgress($tag))) {
+                continue;
+            }
             $job = $this->jobService->nextJobScheduled(self::USER_JOB_COMMAND, $tag, false);
             if (null === $job) {
                 continue;
             }
 
             $runnerId = $this->runnerManager->delegateJob($tag, (string) $job->getId(), $job->getCommand());
-            $this->io->title(\sprintf('Runner with ID: %d has been initialized', $runnerId));
+            $job->setRunnerId($runnerId);
+            $this->jobService->save($job);
+            $this->io->title(\sprintf('Runner with ID: %s has been initialized', $runnerId));
             $this->getListing($job);
 
             return true;
@@ -220,5 +230,31 @@ class JobCommand extends AbstractCoreCommand
             \sprintf('User: %s', $job->getUser()),
             \sprintf('Created: %s', $job->getCreated()->format($this->dateFormat)),
         ]);
+    }
+
+    private function updateDelegatedJob(): void
+    {
+        foreach ($this->jobService->getActiveDelegatedJobs() as $job) {
+            $tag = $job->getTag();
+            $runnerId = $job->getRunnerId();
+            if (null === $runnerId || null === $tag) {
+                throw new \RuntimeException('Unexpected null tag or runner id');
+            }
+            $status = $this->runnerManager->status($tag, $runnerId);
+
+            $done = match ($status) {
+                RunnerStatus::Succeeded, RunnerStatus::Cancelled, RunnerStatus::Failed , RunnerStatus::Timeout => true,
+                default => false,
+            };
+            if (!$job->getDone() && $done) {
+                $job->setStarted(true);
+                $job->setDone(true);
+                if (RunnerStatus::Succeeded === $status) {
+                    $job->setProgress(100);
+                }
+                $job->setStatus($status->value);
+                $this->jobService->save($job);
+            }
+        }
     }
 }

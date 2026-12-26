@@ -208,8 +208,21 @@ class JsonMenuNestedService
 
     private function saveStructure(JsonMenuNestedConfig $config): void
     {
+        if ($config->readOnly) {
+            throw new JsonMenuNestedException('The json menu nested is read only');
+        }
+
         $path = $config->nodes->path;
         $structure = Json::encode($config->jsonMenuNested->toArrayStructure());
+
+        if ($config->saveDraft) {
+            $rawData = $config->revision->getRawData();
+            new PropertyAccessor()->setValue($rawData, $path, $structure);
+            $this->revisionService->save($config->revision, $rawData);
+
+            return;
+        }
+
         $username = $this->userService->getCurrentUser()->getUsername();
 
         $rawData = [];

@@ -18,6 +18,8 @@ class JsonMenuNestedConfig implements ConfigInterface
     /** @var JsonMenuNestedColumn[] */
     public array $columns = [];
     public ?string $activeItemId = null;
+    public bool $saveDraft = false;
+    public bool $readOnly = false;
 
     public function __construct(
         private readonly string $hash,

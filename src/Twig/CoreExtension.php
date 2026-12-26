@@ -50,6 +50,7 @@ use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Twig\Attribute\AsTwigFilter;
 use Twig\Attribute\AsTwigFunction;
+use Twig\DeprecatedCallableInfo;
 use Twig\Environment as TwigEnvironment;
 
 readonly class CoreExtension
@@ -644,7 +645,7 @@ readonly class CoreExtension
     /**
      * @param array<mixed> $options
      */
-    #[AsTwigFunction(name: 'emsco_json_menu_nested', isSafe: ['html'])]
+    #[AsTwigFunction(name: 'emsco_json_menu_nested', isSafe: ['html'], deprecationInfo: new DeprecatedCallableInfo('elasticms/core-bundle', '7.4', 'component(\'json_menu_nested\')'))]
     public function generateNested(array $options, string $type = JsonMenuRenderer::TYPE_VIEW): string
     {
         return $this->jsonMenuRenderer->generateNested($options, $type);

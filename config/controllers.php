@@ -768,6 +768,7 @@ return static function (ContainerConfigurator $container) {
             service('emsco.logger'),
             service('ems_common.service.elastica'),
             service('ems.service.data'),
+            service('ems.service.revision'),
             service('ems.service.search'),
             service('ems_core.core_ui.flash_message_logger'),
         ])

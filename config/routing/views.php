@@ -16,7 +16,7 @@ return function (RoutingConfigurator $routes): void {
         ->methods(['POST'])
         ->format('json');
     $routes->add('emsco_views_calendar_search', '/calendar/search/{view}.json')
-        ->controller([CalendarController::class, 'update'])
+        ->controller([CalendarController::class, 'search'])
         ->methods(['GET'])
         ->format('json');
     $routes->add('emsco_views_criteria_align', '/criteria/align/{view}')

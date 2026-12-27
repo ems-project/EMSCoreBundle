@@ -10,6 +10,7 @@ use EMS\CoreBundle\Entity\Revision;
 
 class JsonMenuNestedConfig implements ConfigInterface
 {
+    public string $dataPath = '';
     public ?string $template = null;
     public ?string $locale = null;
     /** @var array<string, mixed> */

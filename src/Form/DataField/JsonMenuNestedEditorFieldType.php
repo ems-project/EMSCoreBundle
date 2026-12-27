@@ -163,6 +163,20 @@ class JsonMenuNestedEditorFieldType extends DataFieldType
 
         $view->vars['disabled'] = !$this->authorizationChecker->isGranted($fieldType->getMinimumRole());
         $view->vars['revision'] = $revision;
+        $view->vars['data_path'] = $this->getDataPath($form);
+    }
+
+    /**
+     * @param FormInterface<mixed> $form
+     */
+    private function getDataPath(FormInterface $form): string
+    {
+        $names = [];
+        for ($current = $form; null !== $current->getParent()?->getParent(); $current = $current->getParent()) {
+            \array_unshift($names, $current->getName());
+        }
+
+        return \sprintf('[%s]', \implode('][', $names));
     }
 
     /**

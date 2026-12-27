@@ -11,6 +11,7 @@ use EMS\CoreBundle\Core\Component\JsonMenuNested\Config\JsonMenuNestedConfig;
 use EMS\CoreBundle\Core\Component\JsonMenuNested\Config\JsonMenuNestedNode;
 use EMS\CoreBundle\Core\Component\JsonMenuNested\Template\JsonMenuNestedRenderContext;
 use EMS\CoreBundle\Core\Component\JsonMenuNested\Template\JsonMenuNestedTemplateFactory;
+use EMS\CoreBundle\Core\Revision\RawDataTransformer;
 use EMS\CoreBundle\Core\UI\Modal\Modal;
 use EMS\CoreBundle\Service\Revision\RevisionService;
 use EMS\CoreBundle\Service\UserService;
@@ -212,24 +213,24 @@ class JsonMenuNestedService
             throw new JsonMenuNestedException('The json menu nested is read only');
         }
 
-        $path = $config->nodes->path;
         $structure = Json::encode($config->jsonMenuNested->toArrayStructure());
+        $revision = $config->revision;
+
+        $data = [];
+        new PropertyAccessor()->setValue($data, $config->dataPath, $structure);
+        $rawDataUpdate = RawDataTransformer::reverseTransform($revision->giveContentType()->getFieldType(), $data);
+        $rawData = \array_replace_recursive($revision->getRawData(), $rawDataUpdate);
 
         if ($config->saveDraft) {
-            $rawData = $config->revision->getRawData();
-            new PropertyAccessor()->setValue($rawData, $path, $structure);
-            $this->revisionService->save($config->revision, $rawData);
+            $this->revisionService->save($revision, $rawData);
 
             return;
         }
 
         $username = $this->userService->getCurrentUser()->getUsername();
 
-        $rawData = [];
-        new PropertyAccessor()->setValue($rawData, $path, $structure);
-
-        $this->revisionService->updateRawData($config->revision, $rawData, $username);
-        $this->elasticaService->refresh($config->revision->giveContentType()->giveEnvironment()->getAlias());
+        $this->revisionService->updateRawData($revision, \array_intersect_key($rawData, $rawDataUpdate), $username);
+        $this->elasticaService->refresh($revision->giveContentType()->giveEnvironment()->getAlias());
     }
 
     private function getCopiedItem(): ?JsonMenuNested

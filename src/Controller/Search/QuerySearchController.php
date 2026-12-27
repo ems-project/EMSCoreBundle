@@ -26,7 +26,7 @@ final class QuerySearchController extends AbstractController
         }
 
         $querySearch = null;
-        $contentTypes = $dataLinks->getContentTypes();
+        $contentTypes = \array_values($dataLinks->getContentTypes());
         if ($dataLinks->isQuerySearch()) {
             $querySearch = $this->querySearchService->getByItemName($dataLinks->getQuerySearchName());
         }

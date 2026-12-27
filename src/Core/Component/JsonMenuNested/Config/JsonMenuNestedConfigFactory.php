@@ -27,6 +27,7 @@ class JsonMenuNestedConfigFactory extends AbstractConfigFactory
      *     revision_id: ?int,
      *     read_only: bool,
      *     field_path: string,
+     *     data_path: ?string,
      *     context: array<string, mixed>,
      *     context_block: ?string,
      *     template: ?string,
@@ -40,7 +41,8 @@ class JsonMenuNestedConfigFactory extends AbstractConfigFactory
     {
         $revision = $this->getRevision($options['ems_link'], $options['revision_id']);
 
-        $structure = new PropertyAccessor()->getValue($revision->getData(), $options['field_path']);
+        $dataPath = $options['data_path'] ?? $options['field_path'];
+        $structure = new PropertyAccessor()->getValue($revision->getData(), $dataPath);
         if (null === $fieldType = $revision->giveContentType()->getFieldType()->findChildByPath($options['field_path'])) {
             throw new NotFoundHttpException('Field type not found');
         }
@@ -58,6 +60,7 @@ class JsonMenuNestedConfigFactory extends AbstractConfigFactory
             $jsonMenuNestedNodes
         );
 
+        $config->dataPath = $dataPath;
         $config->context = $options['context'];
         $config->contextBlock = $options['context_block'];
         $config->template = $options['template'];
@@ -94,6 +97,7 @@ class JsonMenuNestedConfigFactory extends AbstractConfigFactory
             ->setDefaults([
                 'ems_link' => null,
                 'revision_id' => null,
+                'data_path' => null,
                 'read_only' => false,
                 'columns' => [['name' => 'structure', 'width' => 200]],
                 'context' => [],
@@ -120,6 +124,7 @@ class JsonMenuNestedConfigFactory extends AbstractConfigFactory
             })
             ->setAllowedTypes('ems_link', ['null', 'string', EMSLink::class])
             ->setAllowedTypes('revision_id', ['null', 'int', 'string'])
+            ->setAllowedTypes('data_path', ['null', 'string'])
             ->setAllowedTypes('read_only', 'bool')
             ->setAllowedTypes('columns', 'array')
             ->setAllowedTypes('context', 'array')

@@ -29,50 +29,50 @@ class ContentType extends JsonDeserializer implements \JsonSerializable, EntityI
     use CreatedModifiedTrait;
     use IdentifierIntegerTrait;
 
-    private string $name = '';
+    protected string $name = '';
 
-    private ?string $pluralName = null;
-    private ?string $singularName = null;
+    protected ?string $pluralName = null;
+    protected ?string $singularName = null;
     /** @var array<string, array<string,string>>|null */
-    private ?array $pluralNameTranslations = null;
+    protected ?array $pluralNameTranslations = null;
     /** @var array<string, array<string,string>>|null */
-    private ?array $singularNameTranslations = null;
-    private ?string $icon = null;
-    private ?string $description = null;
-    private ?string $indexTwig = null;
-    private ?string $extra = null;
-    private bool $deleted = false;
-    private bool $askForOuuid = false;
-    private bool $dirty = true;
-    private ?string $color = null;
-    private ?FieldType $fieldType = null;
-    private ?string $refererFieldName = null;
-    private ?string $sortOrder = null;
-    private int $orderKey = 0;
-    private bool $rootContentType = true;
-    private bool $editTwigWithWysiwyg = true;
-    private bool $webContent = true;
-    private bool $autoPublish = false;
-    private bool $active = false;
-    private ?Environment $environment;
+    protected ?array $singularNameTranslations = null;
+    protected ?string $icon = null;
+    protected ?string $description = null;
+    protected ?string $indexTwig = null;
+    protected ?string $extra = null;
+    protected bool $deleted = false;
+    protected bool $askForOuuid = false;
+    protected bool $dirty = true;
+    protected ?string $color = null;
+    protected ?FieldType $fieldType = null;
+    protected ?string $refererFieldName = null;
+    protected ?string $sortOrder = null;
+    protected int $orderKey = 0;
+    protected bool $rootContentType = true;
+    protected bool $editTwigWithWysiwyg = true;
+    protected bool $webContent = true;
+    protected bool $autoPublish = false;
+    protected bool $active = false;
+    protected ?Environment $environment = null;
     /** @var Collection<int, Template> */
-    private Collection $templates;
+    protected Collection $templates;
     /** @var Collection<int, View> */
-    private Collection $views;
+    protected Collection $views;
     public ?string $defaultValue = null;
     /** @var string[] */
-    private array $versionTags = [];
+    protected array $versionTags = [];
     /** @var array<string, bool> */
-    private array $versionOptions = [];
+    protected array $versionOptions = [];
     /** @var array<string, ?string> */
-    private array $versionFields = [];
+    protected array $versionFields = [];
     /** @var array<string, string> */
-    private array $roles = [];
+    protected array $roles = [];
     /** @var array<string, ?string> */
-    private array $fields = [];
+    protected array $fields = [];
     /** @var array<string, bool|string[]> */
-    private ?array $settings = null;
-    private ?QuerySearch $querySearch = null;
+    protected ?array $settings = null;
+    protected ?QuerySearch $querySearch = null;
 
     public function __construct()
     {
@@ -731,6 +731,18 @@ class ContentType extends JsonDeserializer implements \JsonSerializable, EntityI
                     $this->addView($view);
                     $view->setContentType($this);
                 }
+                break;
+            case 'environment':
+                if (null === $value || $value instanceof Environment) {
+                    $this->environment = $value;
+                }
+                break;
+            case 'versionTags':
+            case 'versionOptions':
+            case 'versionFields':
+            case 'roles':
+            case 'fields':
+                parent::deserializeProperty($name, $value ?? []);
                 break;
             default:
                 parent::deserializeProperty($name, $value);

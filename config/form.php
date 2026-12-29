@@ -717,7 +717,10 @@ return static function (ContainerConfigurator $container) {
         ->tag('form.type');
 
     $services->set(CriteriaFilterType::class)
-        ->args([service(ContentTypeService::class)])
+        ->args([
+            service(ContentTypeService::class),
+            service('emsco.manager.user'),
+        ])
         ->tag('form.type');
     $services->set(ReorganizeType::class)
         ->args([service(ContentTypeService::class)])

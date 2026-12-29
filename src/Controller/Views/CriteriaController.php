@@ -211,9 +211,7 @@ class CriteriaController extends AbstractController
         \sleep(2);
         $this->elasticaService->getClusterHealth('green', '20s');
 
-        return $this->forward('EMS\CoreBundle\Controller\Views\CriteriaController:generateCriteriaTableAction', [
-            'view' => $view,
-        ]);
+        return $this->generateCriteriaTable($view, $request);
     }
 
     private function isAuthorized(FieldType $criteriaField, AuthorizationCheckerInterface $security): bool

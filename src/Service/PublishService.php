@@ -249,7 +249,7 @@ class PublishService
             if (null === $commandUser) {
                 $this->auditLogger->messageNotice(t('message.revision_published', [
                     'label' => $revision->getLabel(),
-                    'environment' => $revision->giveContentType()->giveEnvironment()->getLabel(),
+                    'environment' => $environment->getLabel(),
                 ], 'emsco-core'), [
                     ...[EmsFields::LOG_OPERATION_FIELD => EmsFields::LOG_OPERATION_CREATE],
                     ...LogRevisionContext::publish($revision, $environment),
@@ -318,7 +318,7 @@ class PublishService
             $this->indexService->delete($revision, $environment);
             $this->auditLogger->messageNotice(t('message.revision_unpublished', [
                 'label' => $revision->getLabel(),
-                'environment' => $revision->giveContentType()->giveEnvironment()->getLabel(),
+                'environment' => $environment->getLabel(),
             ], 'emsco-core'), LogRevisionContext::unpublish($revision, $environment));
 
             $this->dispatcher->dispatch(new RevisionUnpublishEvent($revision, $environment));

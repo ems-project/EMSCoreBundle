@@ -90,6 +90,7 @@ readonly class WysiwygExtension
         $config = [
             'imageUploadUrl' => $this->urlGenerator->generate('ems_image_upload_url'),
             'imageBrowser_listUrl' => $this->urlGenerator->generate('ems_images_index'),
+            'imageCropUrl' => $this->urlGenerator->generate(Routes::WYSIWYG_IMAGE_CROP),
             'ems_filesUrl' => $this->urlGenerator->generate('ems_core_uploaded_file_wysiwyg_index'),
             'searchUrl' => $this->urlGenerator->generate('elasticsearch.api.search'),
             'url' => [

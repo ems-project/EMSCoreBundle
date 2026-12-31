@@ -72,6 +72,7 @@ use EMS\CoreBundle\Controller\Views\CriteriaController;
 use EMS\CoreBundle\Controller\Views\HierarchicalController;
 use EMS\CoreBundle\Controller\Webhook\WebhookController;
 use EMS\CoreBundle\Controller\Wysiwyg\AjaxPasteController;
+use EMS\CoreBundle\Controller\Wysiwyg\ImageCropController;
 use EMS\CoreBundle\Controller\Wysiwyg\StylesetController;
 use EMS\CoreBundle\Core\Revision\Json\JsonMenuRenderer;
 use EMS\CoreBundle\Repository\AuthTokenRepository;
@@ -811,6 +812,15 @@ return static function (ContainerConfigurator $container) {
         ->args([
             service('ems.service.wysiwyg_profile'),
             service('emsco.logger'),
+        ])
+        ->tag('controller.service_arguments');
+
+    $services->set(ImageCropController::class)
+        ->public()
+        ->args([
+            service('router'),
+            service('ems_common.storage.manager'),
+            service('ems.twig_extension.asset'),
         ])
         ->tag('controller.service_arguments');
 

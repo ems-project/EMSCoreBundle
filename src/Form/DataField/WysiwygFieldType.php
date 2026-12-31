@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace EMS\CoreBundle\Form\DataField;
 
+use EMS\CommonBundle\Common\ImageEditorSettings;
 use EMS\CommonBundle\Helper\EmsFields;
 use EMS\CommonBundle\Storage\StorageManager;
 use EMS\CoreBundle\Entity\DataField;
@@ -160,6 +161,9 @@ class WysiwygFieldType extends DataFieldType
                     'type' => $assetConfig[EmsFields::ASSET_CONFIG_MIME_TYPE] ?? 'application/bin',
                     'name' => $matches['filename'],
                 ]);
+                if (null !== ImageEditorSettings::getResizedHash($assetConfig)) {
+                    $query .= \sprintf('&%s=%s', ImageEditorSettings::QUERY_PARAMETER, $matches['config']);
+                }
 
                 return \sprintf('%s="ems://asset:%s?%s"', $matches['target'], $matches['hash'], $query);
             },
@@ -202,8 +206,13 @@ class WysiwygFieldType extends DataFieldType
         $out = \preg_replace_callback(
             '/(ems:\/\/asset:)([^\n\r"\'\?]*)(\?[^\n\r"\']*)?/i',
             function ($matches) use ($path, &$collectedAssets) {
-                \parse_str(\substr($matches[3] ?? '', 1), $result);
+                \parse_str(\html_entity_decode(\substr($matches[3] ?? '', 1)), $result);
                 $collectedAssets[$matches[2]] = Type::string($result['name'] ?? $matches[2]);
+
+                $routeParameters = ImageEditorSettings::getLinkRouteParameters($matches[2], $result);
+                if (null !== $routeParameters) {
+                    return $this->router->generate('ems_asset', $routeParameters);
+                }
 
                 return $path.$matches[2].($matches[3] ?? '');
             },

@@ -8,6 +8,7 @@ use Caxy\HtmlDiff\HtmlDiff;
 use Doctrine\Bundle\DoctrineBundle\Registry;
 use Elastica\ResultSet;
 use EMS\CommonBundle\Common\EMSLink;
+use EMS\CommonBundle\Common\ImageEditorSettings;
 use EMS\CommonBundle\Elasticsearch\Document\DocumentInterface;
 use EMS\CommonBundle\Elasticsearch\Exception\NotFoundException;
 use EMS\CommonBundle\Helper\EmsFields;
@@ -922,6 +923,10 @@ readonly class CoreExtension
                 $parameters = [];
                 $query = \html_entity_decode($matches['query'] ?? '');
                 \parse_str($query, $parameters);
+                $routeParameters = ImageEditorSettings::getLinkRouteParameters($matches['hash'], $parameters);
+                if (null !== $routeParameters) {
+                    return $this->router->generate('ems_asset', $routeParameters);
+                }
                 if (\is_string($parameters['name'] ?? null) && \is_string($parameters['type'] ?? null)) {
                     return $this->assetExtension->assetPath(
                         [

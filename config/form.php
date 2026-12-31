@@ -45,7 +45,6 @@ use EMS\CoreBundle\Form\DataField\TextStringFieldType;
 use EMS\CoreBundle\Form\DataField\TimeFieldType;
 use EMS\CoreBundle\Form\DataField\VersionTagFieldType;
 use EMS\CoreBundle\Form\DataField\WysiwygFieldType;
-use EMS\CoreBundle\Form\DataTransformer\AssetTransformer;
 use EMS\CoreBundle\Form\Extension\ColTypeExtension;
 use EMS\CoreBundle\Form\Extension\LocaleFormExtension;
 use EMS\CoreBundle\Form\Factory\ContentTypeFieldChoiceListFactory;
@@ -55,7 +54,6 @@ use EMS\CoreBundle\Form\Field\AnalyzerOptionsType;
 use EMS\CoreBundle\Form\Field\AnalyzerPickerType;
 use EMS\CoreBundle\Form\Field\ContentTypeFieldPickerType;
 use EMS\CoreBundle\Form\Field\ContentTypePickerType;
-use EMS\CoreBundle\Form\Field\EditImageType;
 use EMS\CoreBundle\Form\Field\EnvironmentPickerType;
 use EMS\CoreBundle\Form\Field\FieldTypePickerType;
 use EMS\CoreBundle\Form\Field\FormPickerType;
@@ -712,10 +710,6 @@ return static function (ContainerConfigurator $container) {
         ])
         ->tag('form.type');
 
-    $services->set('ems_core.form.field.image', EditImageType::class)
-        ->args([service('ems_core.form.transformer.asset')])
-        ->tag('form.type');
-
     $services->set(CriteriaFilterType::class)
         ->args([
             service(ContentTypeService::class),
@@ -728,12 +722,6 @@ return static function (ContainerConfigurator $container) {
 
     $services->set(ColTypeExtension::class)->tag('form.type_extension');
     $services->set(LocaleFormExtension::class)->tag('form.type_extension');
-
-    $services->set('ems_core.form.transformer.asset', AssetTransformer::class)
-        ->args([
-            service('router'),
-            service('ems_common.storage.manager'),
-        ]);
 
     $services->set('ems.fieldtype.option.restriction', RestrictionOptionsType::class)
         ->args([

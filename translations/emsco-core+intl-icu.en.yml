@@ -734,7 +734,6 @@ key:
     email_lowercase: e-mail
     email_notification_lowercase: 'e-mail notification'
     email_or_username: 'Email or Username'
-    empty: Empty
     environments: Environments
     environments_external: 'External environments'
     environments_local: 'Local environments'
@@ -819,7 +818,6 @@ key:
     number_of_in_flight_fetch: 'Number of in flight fetch'
     number_of_nodes: 'Number of nodes'
     number_of_pending_tasks: 'Number of pending tasks'
-    'on': 'On'
     on_lowercase: 'on'
     orphan_indexes: 'Orphan indexes'
     other: Other
@@ -935,7 +933,6 @@ message:
     alias_added: 'A new alias "{alias_name}" has been added to the index "{index_name}"'
     alias_attached: 'The alias "{alias}" has been attached'
     alias_too_many_indexes: 'There are too many indexes'
-    all_treated: 'All notifications treated'
     allow_configure_wysiwyg: "Allow user to switch WYSIWYG's profile"
     analyzer_created: 'The analyzer "{label}" has been created'
     analyzer_deleted: 'The analyzer "{label}" has been deleted'

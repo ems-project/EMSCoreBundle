@@ -20,9 +20,9 @@ user:
         long: "L'adresse e-mail est trop longue."
         short: "L'adresse e-mail est trop courte."
     password:
-        long: 'Le mot de passe est trop long.'
+        long: 'Le mot de passe doit contenir au maximum {limit} caractères.'
         mismatch: 'Les mots de passe saisis ne correspondent pas.'
-        short: 'Le mot de passe est trop court.'
+        short: 'Le mot de passe doit contenir au minimum {limit} caractères.'
     username:
         already_used: "Le nom d'utilisateur est déjà utilisé."
         long: "Le nom d'utilisateur est trop long."

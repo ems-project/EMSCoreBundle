@@ -20,9 +20,9 @@ user:
         long: 'Het e-mailadres is te lang.'
         short: 'Het e-mailadres is te kort.'
     password:
-        long: 'Het wachtwoord is te lang.'
+        long: 'Het wachtwoord mag maximaal {limit} tekens bevatten.'
         mismatch: 'De ingevoerde wachtwoorden komen niet overeen.'
-        short: 'Het wachtwoord is te kort.'
+        short: 'Het wachtwoord moet minimaal {limit} tekens bevatten.'
     username:
         already_used: 'De gebruikersnaam is al in gebruik.'
         long: 'De gebruikersnaam is te lang.'

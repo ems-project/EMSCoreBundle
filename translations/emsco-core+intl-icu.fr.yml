@@ -739,7 +739,6 @@ key:
     email_lowercase: e-mail
     email_notification_lowercase: 'notification par e-mail'
     email_or_username: 'E-mail ou nom d’utilisateur'
-    empty: Vide
     environments: Environnements
     environments_external: 'Environnements externes'
     environments_local: 'Environnements locaux'
@@ -824,7 +823,6 @@ key:
     number_of_in_flight_fetch: 'Nombre de récupérations en cours'
     number_of_nodes: 'Nombre de nœuds'
     number_of_pending_tasks: 'Nombre de tâches en attente'
-    'on': Le
     on_lowercase: le
     orphan_indexes: 'Indexes orphelins'
     other: Autre
@@ -940,7 +938,6 @@ message:
     alias_added: 'Un nouvel alias "{alias_name}" a été ajouté à l''index "{index_name}"'
     alias_attached: 'L’alias « {alias} » a été attaché'
     alias_too_many_indexes: "Il y a trop d'index"
-    all_treated: 'Toutes les notifications sont traitées'
     allow_configure_wysiwyg: "Autorise l'utilisateur à changer de profile WYSIWYG"
     analyzer_created: 'L''analyseur "{label}" a été créé'
     analyzer_deleted: 'L''analyseur "{label}" a été supprimé'

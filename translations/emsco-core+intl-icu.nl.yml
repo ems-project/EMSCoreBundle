@@ -641,7 +641,7 @@ field_type:
     copy_to: 'Elasticsearch copy_to-veld'
     data_link: 'Koppeling naar een of meer gegevensobjecten'
     date: Datumveld
-    date_range: 'Periodeveld'
+    date_range: Periodeveld
     date_time: 'Datum- en tijdveld'
     email: E-mailadresveld
     form: 'Verwijzing naar een formulierentiteit'
@@ -734,7 +734,6 @@ key:
     email_lowercase: e-mail
     email_notification_lowercase: e-mailmelding
     email_or_username: 'E-mail of gebruikersnaam'
-    empty: Leeg
     environments: Omgevingen
     environments_external: 'Externe omgevingen'
     environments_local: 'Lokale omgevingen'
@@ -819,7 +818,6 @@ key:
     number_of_in_flight_fetch: 'Aantal in-flight fetches'
     number_of_nodes: 'Aantal nodes'
     number_of_pending_tasks: 'Aantal wachtende taken'
-    'on': Op
     on_lowercase: op
     orphan_indexes: 'Verweesde indexen'
     other: Overige
@@ -935,7 +933,6 @@ message:
     alias_added: 'Een nieuwe alias "{alias_name}" is toegevoegd aan de index "{index_name}"'
     alias_attached: 'De alias "{alias}" is gekoppeld'
     alias_too_many_indexes: 'Er zijn te veel indexen'
-    all_treated: 'Alle notificaties zijn behandeld'
     allow_configure_wysiwyg: 'Gebruiker toestaan om van WYSIWYG-profiel te wisselen'
     analyzer_created: 'De analyzer "{label}" is aangemaakt'
     analyzer_deleted: 'De analyzer "{label}" is verwijderd'

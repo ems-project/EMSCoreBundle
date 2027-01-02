@@ -15,6 +15,29 @@ final class ContentTypeDeserializeTest extends TestCase
 {
     private const string CONFIG_FOLDER = __DIR__.'/../../../../../demo/configs/admin/content-type';
 
+    public function testVersioningWithUninitializedTags(): void
+    {
+        $contentType = new class extends ContentType {
+            public function __construct()
+            {
+                parent::__construct();
+                unset($this->versionTags);
+            }
+        };
+
+        self::assertSame([], $contentType->getVersioning()->getTags());
+    }
+
+    public function testVersioningWithNullColumns(): void
+    {
+        $contentType = new ContentType();
+        foreach (['versionTags', 'versionFields', 'versionOptions'] as $property) {
+            new \ReflectionProperty(ContentType::class, $property)->setValue($contentType, null);
+        }
+
+        self::assertSame([], $contentType->getVersioning()->getTags());
+    }
+
     #[DataProvider('demoContentTypes')]
     public function testDeserializeDemoContentType(string $filename): void
     {

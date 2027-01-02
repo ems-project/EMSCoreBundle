@@ -60,12 +60,12 @@ class ContentType extends JsonDeserializer implements \JsonSerializable, EntityI
     /** @var Collection<int, View> */
     protected Collection $views;
     public ?string $defaultValue = null;
-    /** @var string[] */
-    protected array $versionTags = [];
-    /** @var array<string, bool> */
-    protected array $versionOptions = [];
-    /** @var array<string, ?string> */
-    protected array $versionFields = [];
+    /** @var string[]|null */
+    protected ?array $versionTags = [];
+    /** @var array<string, bool>|null */
+    protected ?array $versionOptions = [];
+    /** @var array<string, ?string>|null */
+    protected ?array $versionFields = [];
     /** @var array<string, string> */
     protected array $roles = [];
     /** @var array<string, ?string> */
@@ -757,9 +757,9 @@ class ContentType extends JsonDeserializer implements \JsonSerializable, EntityI
     public function getVersioning(): Versioning
     {
         $versioning = new Versioning(
-            fields: new VersionFields($this->versionFields),
-            options: new VersionOptions($this->versionOptions),
-            tags: $this->versionTags
+            fields: new VersionFields($this->versionFields ?? []),
+            options: new VersionOptions($this->versionOptions ?? []),
+            tags: $this->versionTags ?? []
         );
 
         $versioning->setRootFieldType($this->fieldType);
